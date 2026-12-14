@@ -12,4 +12,4 @@
 - [x] Add photo uploads and content editing, publishing and archiving.
 - [x] Add sponsorship enquiries, a private inbox and owner notifications.
 - [x] Verify public pages, persistence and access restrictions.
-- [ ] Assign the first administrator — waiting for the owner’s email address.
+- [x] Assign the first administrator to the owner’s confirmed account.

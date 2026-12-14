@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Backend
+- Use the connected Lovable Cloud and generated clients for persistent data and authentication; keep the public website accessible while management features are scoped.

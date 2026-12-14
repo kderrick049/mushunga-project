@@ -6,3 +6,5 @@
 - [x] Verify the homepage and mobile navigation in the browser.
 - [x] Replace every old-site destination with internal pages and articles.
 - [x] Verify all internal links, donation actions, and mobile navigation.
+- [x] Connect Lovable Cloud as the website backend.
+- [ ] Add website management features — waiting for the owner to choose what to manage.

@@ -7,9 +7,9 @@
 - [x] Replace every old-site destination with internal pages and articles.
 - [x] Verify all internal links, donation actions, and mobile navigation.
 - [x] Connect Lovable Cloud as the website backend.
-- [ ] Store existing news, projects, page text and images in Lovable Cloud.
-- [ ] Add private administration with email sign-in, recovery and secure permissions; no extra profiles.
-- [ ] Add photo uploads and content editing, publishing and archiving.
-- [ ] Add sponsorship enquiries, a private inbox and owner notifications.
-- [ ] Verify public pages, persistence and access restrictions.
+- [x] Store existing news, projects, page text and images in Lovable Cloud.
+- [x] Add private administration with email sign-in, recovery and secure permissions; no extra profiles.
+- [x] Add photo uploads and content editing, publishing and archiving.
+- [x] Add sponsorship enquiries, a private inbox and owner notifications.
+- [x] Verify public pages, persistence and access restrictions.
 - [ ] Assign the first administrator — waiting for the owner’s email address.

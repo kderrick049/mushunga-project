@@ -30,4 +30,9 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Backend
-- Use the connected Lovable Cloud and generated clients for persistent data and authentication; keep the public website accessible while management features are scoped.
+- Use Lovable Cloud and generated clients for persistent data and authentication; keep the public website accessible.
+- CMS server functions in src/lib/cms.functions.ts enforce administrator roles with the caller’s client before each private read or write; the public admin shell never embeds private data.
+- Published articles and projects load from Cloud; preserve existing article addresses when editing to keep old links working.
+- Website images use the private website-photos bucket with administrator-only writes and temporary viewing links, respecting workspace public-bucket restrictions.
+- Keep auth events in TeamSession and clear protected query caches before signing out to prevent private data from surviving account changes.
+- Enquiries persist before owner notifications; email failures never discard saved messages.

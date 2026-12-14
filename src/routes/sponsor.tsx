@@ -1,5 +1,5 @@
-import {SponsorshipEnquiry} from "@/components/sponsorship-enquiry";
-import {SiteText,ManagedImage} from "@/components/site-content";
+import { SponsorshipEnquiry } from "@/components/sponsorship-enquiry";
+import { SiteText, ManagedImage } from "@/components/site-content";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Mail } from "lucide-react";
 
@@ -7,23 +7,101 @@ import { InnerPageShell, PageIntro } from "@/components/inner-page-shell";
 import { Button } from "@/components/ui/button";
 import { createPageHead } from "@/lib/page-head";
 
-const hero = "https://static.wixstatic.com/media/62770a_a5a1021e4c2b43a881243bb2130703a1~mv2.jpg/v1/fill/w_1600,h_760,al_t,q_90,enc_avif,quality_auto/62770a_a5a1021e4c2b43a881243bb2130703a1~mv2.jpg";
-const benefits = ["Daily nutritious meals", "School tuition and supplies", "Clothing and medical care", "Emotional support and mentorship"];
+const hero =
+  "https://static.wixstatic.com/media/62770a_a5a1021e4c2b43a881243bb2130703a1~mv2.jpg/v1/fill/w_1600,h_760,al_t,q_90,enc_avif,quality_auto/62770a_a5a1021e4c2b43a881243bb2130703a1~mv2.jpg";
+const benefits = [
+  "Daily nutritious meals",
+  "School tuition and supplies",
+  "Clothing and medical care",
+  "Emotional support and mentorship",
+];
 
 export const Route = createFileRoute("/sponsor")({
-  head: () => createPageHead("Sponsor a Child | Mushunga Community Project", "Give a child consistent meals, education, essential care, and mentorship through monthly sponsorship with Mushunga Community Project.", hero),
+  head: () =>
+    createPageHead(
+      "Sponsor a Child | Mushunga Community Project",
+      "Give a child consistent meals, education, essential care, and mentorship through monthly sponsorship with Mushunga Community Project.",
+      hero,
+    ),
   component: SponsorPage,
 });
 
 function SponsorPage() {
-  return <InnerPageShell>
-    <PageIntro kicker="Child sponsorship" title="Change a child’s tomorrow, today." text="Every child deserves love, education, and the chance to dream. Your steady monthly support helps make that possible." />
-    <div className="site-container image-frame aspect-[16/8] rounded-2xl"><ManagedImage src={hero} alt="Children supported by Mushunga Community Project" className="h-full w-full object-cover" /></div>
-    <section className="site-container grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:gap-24">
-      <div><p className="section-kicker"><SiteText original="What sponsorship provides" /></p><h2 className="display-heading mt-5 text-4xl text-primary sm:text-5xl"><SiteText original="More than support. A sense of possibility." /></h2><p className="mt-6 text-base leading-8 text-muted-foreground"><SiteText original="Sponsorship creates stability and gives a child the chance to learn, grow, and plan for a brighter future." /></p><div className="mt-8 space-y-4">{benefits.map((benefit) => <p key={benefit} className="flex items-center gap-3 text-sm font-bold text-primary"><span className="flex h-7 w-7 items-center justify-center rounded-full bg-secondary"><Check className="h-4 w-4 text-clay" /></span>{benefit}</p>)}</div></div>
-      <div className="rounded-2xl bg-accent p-7 sm:p-10"><blockquote className="font-display text-3xl italic leading-snug text-primary"><SiteText original="“With my sponsor’s help, I go to school every day and no longer worry about missing meals.”" /></blockquote><p className="mt-5 text-xs font-bold uppercase tracking-widest text-primary/65"><SiteText original="Philmon, age 8" /></p><hr className="my-8 border-primary/20" /><p className="text-sm leading-7 text-primary/75"><SiteText original="Start your sponsorship today. Choose a monthly gift through our secure donation partner and give a child consistent care and hope." /></p><Button asChild size="lg" className="mt-6 h-13 rounded-full px-6"><a href="https://donorbox.org/mushunga-project-donations" target="_blank" rel="noreferrer"><SiteText original="Choose monthly sponsorship " /><ArrowUpRight /></a></Button><p className="mt-4 text-xs leading-5 text-primary/60"><SiteText original="You’ll continue to Donorbox to complete your gift securely." /></p></div>
-    </section>
-    <section className="site-container mb-20 rounded-2xl border border-border p-7 text-center sm:p-10"><Mail className="mx-auto h-6 w-6 text-clay" /><h2 className="mt-4 font-display text-3xl font-medium text-primary"><SiteText original="Have a question about sponsorship?" /></h2><p className="mt-3 text-sm text-muted-foreground"><SiteText original="Our team would be happy to help you take the next step." /></p><a href="mailto:support@mushungaproject.org" className="text-link mt-5 text-primary"><SiteText original="support@mushungaproject.org" /></a></section>
-    <SponsorshipEnquiry />
-  </InnerPageShell>;
+  return (
+    <InnerPageShell>
+      <PageIntro
+        kicker="Child sponsorship"
+        title="Change a child’s tomorrow, today."
+        text="Every child deserves love, education, and the chance to dream. Your steady monthly support helps make that possible."
+      />
+      <div className="site-container image-frame aspect-[16/8] rounded-2xl">
+        <ManagedImage
+          src={hero}
+          alt="Children supported by Mushunga Community Project"
+          className="h-full w-full object-cover"
+        />
+      </div>
+      <section className="site-container grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:gap-24">
+        <div>
+          <p className="section-kicker">
+            <SiteText original="What sponsorship provides" />
+          </p>
+          <h2 className="display-heading mt-5 text-4xl text-primary sm:text-5xl">
+            <SiteText original="More than support. A sense of possibility." />
+          </h2>
+          <p className="mt-6 text-base leading-8 text-muted-foreground">
+            <SiteText original="Sponsorship creates stability and gives a child the chance to learn, grow, and plan for a brighter future." />
+          </p>
+          <div className="mt-8 space-y-4">
+            {benefits.map((benefit) => (
+              <p key={benefit} className="flex items-center gap-3 text-sm font-bold text-primary">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-secondary">
+                  <Check className="h-4 w-4 text-clay" />
+                </span>
+                {benefit}
+              </p>
+            ))}
+          </div>
+        </div>
+        <div className="rounded-2xl bg-accent p-7 sm:p-10">
+          <blockquote className="font-display text-3xl italic leading-snug text-primary">
+            <SiteText original="“With my sponsor’s help, I go to school every day and no longer worry about missing meals.”" />
+          </blockquote>
+          <p className="mt-5 text-xs font-bold uppercase tracking-widest text-primary/65">
+            <SiteText original="Philmon, age 8" />
+          </p>
+          <hr className="my-8 border-primary/20" />
+          <p className="text-sm leading-7 text-primary/75">
+            <SiteText original="Start your sponsorship today. Choose a monthly gift through our secure donation partner and give a child consistent care and hope." />
+          </p>
+          <Button asChild size="lg" className="mt-6 h-13 rounded-full px-6">
+            <a
+              href="https://donorbox.org/mushunga-project-donations"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <SiteText original="Choose monthly sponsorship " />
+              <ArrowUpRight />
+            </a>
+          </Button>
+          <p className="mt-4 text-xs leading-5 text-primary/60">
+            <SiteText original="You’ll continue to Donorbox to complete your gift securely." />
+          </p>
+        </div>
+      </section>
+      <section className="site-container mb-20 rounded-2xl border border-border p-7 text-center sm:p-10">
+        <Mail className="mx-auto h-6 w-6 text-clay" />
+        <h2 className="mt-4 font-display text-3xl font-medium text-primary">
+          <SiteText original="Have a question about sponsorship?" />
+        </h2>
+        <p className="mt-3 text-sm text-muted-foreground">
+          <SiteText original="Our team would be happy to help you take the next step." />
+        </p>
+        <a href="mailto:support@mushungaproject.org" className="text-link mt-5 text-primary">
+          <SiteText original="support@mushungaproject.org" />
+        </a>
+      </section>
+      <SponsorshipEnquiry />
+    </InnerPageShell>
+  );
 }

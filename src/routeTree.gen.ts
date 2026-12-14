@@ -10,11 +10,15 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DonateRouteImport } from './routes/donate'
 import { Route as MissionRouteImport } from './routes/mission'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SponsorRouteImport } from './routes/sponsor'
 import { Route as NewsIndexRouteImport } from './routes/news/index'
+import { Route as NewsSlugRouteImport } from './routes/news/$slug'
 import { Route as NewsFourYearsRouteImport } from './routes/news/four-years'
 import { Route as NewsJuneUpdateRouteImport } from './routes/news/june-update'
 import { Route as NewsSeptemberUpdateRouteImport } from './routes/news/september-update'
@@ -22,6 +26,16 @@ import { Route as NewsSeptemberUpdateRouteImport } from './routes/news/september
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DonateRoute = DonateRouteImport.update({
@@ -39,6 +53,11 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SponsorRoute = SponsorRouteImport.update({
   id: '/sponsor',
   path: '/sponsor',
@@ -47,6 +66,11 @@ const SponsorRoute = SponsorRouteImport.update({
 const NewsIndexRoute = NewsIndexRouteImport.update({
   id: '/news/',
   path: '/news/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsSlugRoute = NewsSlugRouteImport.update({
+  id: '/news/$slug',
+  path: '/news/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewsFourYearsRoute = NewsFourYearsRouteImport.update({
@@ -67,10 +91,14 @@ const NewsSeptemberUpdateRoute = NewsSeptemberUpdateRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/auth': typeof AuthRoute
   '/donate': typeof DonateRoute
   '/mission': typeof MissionRoute
   '/projects': typeof ProjectsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sponsor': typeof SponsorRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/news/four-years': typeof NewsFourYearsRoute
   '/news/june-update': typeof NewsJuneUpdateRoute
   '/news/september-update': typeof NewsSeptemberUpdateRoute
@@ -78,10 +106,14 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/auth': typeof AuthRoute
   '/donate': typeof DonateRoute
   '/mission': typeof MissionRoute
   '/projects': typeof ProjectsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sponsor': typeof SponsorRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/news/four-years': typeof NewsFourYearsRoute
   '/news/june-update': typeof NewsJuneUpdateRoute
   '/news/september-update': typeof NewsSeptemberUpdateRoute
@@ -90,10 +122,14 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/auth': typeof AuthRoute
   '/donate': typeof DonateRoute
   '/mission': typeof MissionRoute
   '/projects': typeof ProjectsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sponsor': typeof SponsorRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/news/four-years': typeof NewsFourYearsRoute
   '/news/june-update': typeof NewsJuneUpdateRoute
   '/news/september-update': typeof NewsSeptemberUpdateRoute
@@ -103,10 +139,14 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
+    | '/auth'
     | '/donate'
     | '/mission'
     | '/projects'
+    | '/reset-password'
     | '/sponsor'
+    | '/news/$slug'
     | '/news/four-years'
     | '/news/june-update'
     | '/news/september-update'
@@ -114,10 +154,14 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin'
+    | '/auth'
     | '/donate'
     | '/mission'
     | '/projects'
+    | '/reset-password'
     | '/sponsor'
+    | '/news/$slug'
     | '/news/four-years'
     | '/news/june-update'
     | '/news/september-update'
@@ -125,10 +169,14 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/admin'
+    | '/auth'
     | '/donate'
     | '/mission'
     | '/projects'
+    | '/reset-password'
     | '/sponsor'
+    | '/news/$slug'
     | '/news/four-years'
     | '/news/june-update'
     | '/news/september-update'
@@ -137,10 +185,14 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  AuthRoute: typeof AuthRoute
   DonateRoute: typeof DonateRoute
   MissionRoute: typeof MissionRoute
   ProjectsRoute: typeof ProjectsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SponsorRoute: typeof SponsorRoute
+  NewsSlugRoute: typeof NewsSlugRoute
   NewsFourYearsRoute: typeof NewsFourYearsRoute
   NewsJuneUpdateRoute: typeof NewsJuneUpdateRoute
   NewsSeptemberUpdateRoute: typeof NewsSeptemberUpdateRoute
@@ -154,6 +206,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/donate': {
@@ -177,6 +243,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sponsor': {
       id: '/sponsor'
       path: '/sponsor'
@@ -189,6 +262,13 @@ declare module '@tanstack/react-router' {
       path: '/news'
       fullPath: '/news/'
       preLoaderRoute: typeof NewsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/$slug': {
+      id: '/news/$slug'
+      path: '/news/$slug'
+      fullPath: '/news/$slug'
+      preLoaderRoute: typeof NewsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/news/four-years': {
@@ -217,10 +297,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  AuthRoute: AuthRoute,
   DonateRoute: DonateRoute,
   MissionRoute: MissionRoute,
   ProjectsRoute: ProjectsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SponsorRoute: SponsorRoute,
+  NewsSlugRoute: NewsSlugRoute,
   NewsFourYearsRoute: NewsFourYearsRoute,
   NewsJuneUpdateRoute: NewsJuneUpdateRoute,
   NewsSeptemberUpdateRoute: NewsSeptemberUpdateRoute,

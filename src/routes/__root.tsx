@@ -1,3 +1,5 @@
+import {websiteQuery} from "@/lib/cms-query";
+import {TeamSession} from "@/components/team-session";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -74,6 +76,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: ({context}) => context.queryClient.ensureQueryData(websiteQuery()).then(() => undefined),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -132,7 +135,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <TeamSession><Outlet /></TeamSession>
     </QueryClientProvider>
   );
 }

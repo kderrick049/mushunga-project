@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DonateRouteImport } from './routes/donate'
+import { Route as MissionRouteImport } from './routes/mission'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as SponsorRouteImport } from './routes/sponsor'
+import { Route as NewsIndexRouteImport } from './routes/news/index'
+import { Route as NewsFourYearsRouteImport } from './routes/news/four-years'
+import { Route as NewsJuneUpdateRouteImport } from './routes/news/june-update'
+import { Route as NewsSeptemberUpdateRouteImport } from './routes/news/september-update'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DonateRoute = DonateRouteImport.update({
+  id: '/donate',
+  path: '/donate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MissionRoute = MissionRouteImport.update({
+  id: '/mission',
+  path: '/mission',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SponsorRoute = SponsorRouteImport.update({
+  id: '/sponsor',
+  path: '/sponsor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsIndexRoute = NewsIndexRouteImport.update({
+  id: '/news/',
+  path: '/news/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsFourYearsRoute = NewsFourYearsRouteImport.update({
+  id: '/news/four-years',
+  path: '/news/four-years',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsJuneUpdateRoute = NewsJuneUpdateRouteImport.update({
+  id: '/news/june-update',
+  path: '/news/june-update',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsSeptemberUpdateRoute = NewsSeptemberUpdateRouteImport.update({
+  id: '/news/september-update',
+  path: '/news/september-update',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/donate': typeof DonateRoute
+  '/mission': typeof MissionRoute
+  '/projects': typeof ProjectsRoute
+  '/sponsor': typeof SponsorRoute
+  '/news/four-years': typeof NewsFourYearsRoute
+  '/news/june-update': typeof NewsJuneUpdateRoute
+  '/news/september-update': typeof NewsSeptemberUpdateRoute
+  '/news/': typeof NewsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/donate': typeof DonateRoute
+  '/mission': typeof MissionRoute
+  '/projects': typeof ProjectsRoute
+  '/sponsor': typeof SponsorRoute
+  '/news/four-years': typeof NewsFourYearsRoute
+  '/news/june-update': typeof NewsJuneUpdateRoute
+  '/news/september-update': typeof NewsSeptemberUpdateRoute
+  '/news': typeof NewsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/donate': typeof DonateRoute
+  '/mission': typeof MissionRoute
+  '/projects': typeof ProjectsRoute
+  '/sponsor': typeof SponsorRoute
+  '/news/four-years': typeof NewsFourYearsRoute
+  '/news/june-update': typeof NewsJuneUpdateRoute
+  '/news/september-update': typeof NewsSeptemberUpdateRoute
+  '/news/': typeof NewsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/donate'
+    | '/mission'
+    | '/projects'
+    | '/sponsor'
+    | '/news/four-years'
+    | '/news/june-update'
+    | '/news/september-update'
+    | '/news/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/donate'
+    | '/mission'
+    | '/projects'
+    | '/sponsor'
+    | '/news/four-years'
+    | '/news/june-update'
+    | '/news/september-update'
+    | '/news'
+  id:
+    | '__root__'
+    | '/'
+    | '/donate'
+    | '/mission'
+    | '/projects'
+    | '/sponsor'
+    | '/news/four-years'
+    | '/news/june-update'
+    | '/news/september-update'
+    | '/news/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DonateRoute: typeof DonateRoute
+  MissionRoute: typeof MissionRoute
+  ProjectsRoute: typeof ProjectsRoute
+  SponsorRoute: typeof SponsorRoute
+  NewsFourYearsRoute: typeof NewsFourYearsRoute
+  NewsJuneUpdateRoute: typeof NewsJuneUpdateRoute
+  NewsSeptemberUpdateRoute: typeof NewsSeptemberUpdateRoute
+  NewsIndexRoute: typeof NewsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/donate': {
+      id: '/donate'
+      path: '/donate'
+      fullPath: '/donate'
+      preLoaderRoute: typeof DonateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mission': {
+      id: '/mission'
+      path: '/mission'
+      fullPath: '/mission'
+      preLoaderRoute: typeof MissionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sponsor': {
+      id: '/sponsor'
+      path: '/sponsor'
+      fullPath: '/sponsor'
+      preLoaderRoute: typeof SponsorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/': {
+      id: '/news/'
+      path: '/news'
+      fullPath: '/news/'
+      preLoaderRoute: typeof NewsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/four-years': {
+      id: '/news/four-years'
+      path: '/news/four-years'
+      fullPath: '/news/four-years'
+      preLoaderRoute: typeof NewsFourYearsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/june-update': {
+      id: '/news/june-update'
+      path: '/news/june-update'
+      fullPath: '/news/june-update'
+      preLoaderRoute: typeof NewsJuneUpdateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/september-update': {
+      id: '/news/september-update'
+      path: '/news/september-update'
+      fullPath: '/news/september-update'
+      preLoaderRoute: typeof NewsSeptemberUpdateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DonateRoute: DonateRoute,
+  MissionRoute: MissionRoute,
+  ProjectsRoute: ProjectsRoute,
+  SponsorRoute: SponsorRoute,
+  NewsFourYearsRoute: NewsFourYearsRoute,
+  NewsJuneUpdateRoute: NewsJuneUpdateRoute,
+  NewsSeptemberUpdateRoute: NewsSeptemberUpdateRoute,
+  NewsIndexRoute: NewsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

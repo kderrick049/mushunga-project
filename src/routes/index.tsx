@@ -98,7 +98,7 @@ const news = [
       "Celebrating four years of learning, a bumper bean harvest, classroom plans, and new grants for teachers and solar power.",
     image:
       "https://static.wixstatic.com/media/62770a_1e80b463259a406dbf71dee2da3d2123~mv2.jpg/v1/fill/w_700,h_500,fp_0.50_0.50,q_90,enc_avif,quality_auto/62770a_1e80b463259a406dbf71dee2da3d2123~mv2.jpg",
-    href: "https://www.mushungaproject.org/post/four-years-of-vcs-a-growing-farm-new-grants",
+    href: "/news/four-years",
   },
   {
     title: "A New Term, New Opportunities & Important Milestones",
@@ -106,7 +106,7 @@ const news = [
       "A new school term, four newly sponsored children, and two Senior Four candidates reaching an important milestone.",
     image:
       "https://static.wixstatic.com/media/62770a_1067a501caff4dfa978f3d9d636ac498~mv2.jpeg/v1/fill/w_700,h_500,fp_0.50_0.50,q_90,enc_avif,quality_auto/62770a_1067a501caff4dfa978f3d9d636ac498~mv2.jpeg",
-    href: "https://www.mushungaproject.org/post/september-update-a-new-term-new-opportunities-important-milestones",
+    href: "/news/september-update",
   },
   {
     title: "A New Teacher, New Opportunity, and Hope for Every Child",
@@ -114,7 +114,7 @@ const news = [
       "Meet Teacher Robert and discover how child sponsorship is changing lives across the Mushunga community.",
     image:
       "https://static.wixstatic.com/media/62770a_7e186f766b0e4a389001b55a927fd90a~mv2.jpg/v1/fill/w_700,h_500,fp_0.50_0.50,q_90,enc_avif,quality_auto/62770a_7e186f766b0e4a389001b55a927fd90a~mv2.jpg",
-    href: "https://www.mushungaproject.org/post/june-update-meet-teacher-robert-sponsor-a-child",
+    href: "/news/june-update",
   },
 ];
 
@@ -169,8 +169,10 @@ function Brand({ light = false }: { light?: boolean }) {
 }
 
 function ExternalAnchor({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+  const isInternal = href.startsWith("/");
+
   return (
-    <a href={href} target="_blank" rel="noreferrer" className={className}>
+    <a href={href} target={isInternal ? undefined : "_blank"} rel={isInternal ? undefined : "noreferrer"} className={className}>
       {children}
     </a>
   );
@@ -212,7 +214,7 @@ function HomePage() {
           </nav>
           <div className="flex items-center gap-2">
             <Button asChild className="hidden rounded-full px-5 sm:inline-flex">
-              <ExternalAnchor href="https://www.mushungaproject.org/donate">
+              <ExternalAnchor href="/donate">
                 Donate now <ArrowUpRight />
               </ExternalAnchor>
             </Button>
@@ -241,7 +243,7 @@ function HomePage() {
                 </a>
               ))}
               <Button asChild className="mt-5 h-12 rounded-full">
-                <ExternalAnchor href="https://www.mushungaproject.org/donate">
+                <ExternalAnchor href="/donate">
                   Donate now <ArrowUpRight />
                 </ExternalAnchor>
               </Button>
@@ -263,7 +265,7 @@ function HomePage() {
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-5">
                 <Button asChild size="lg" className="h-13 rounded-full bg-clay px-6 text-clay-foreground shadow-sm hover:bg-clay/90">
-                  <ExternalAnchor href="https://www.mushungaproject.org/sponsor-a-child">
+                  <ExternalAnchor href="/sponsor">
                     Sponsor a child <ArrowUpRight />
                   </ExternalAnchor>
                 </Button>
@@ -350,7 +352,7 @@ function HomePage() {
                 ))}
               </div>
               <Button asChild variant="outline" className="mt-9 rounded-full border-primary/25 px-5 text-primary hover:bg-secondary">
-                <ExternalAnchor href="https://www.mushungaproject.org/mission-vision-values">
+                <ExternalAnchor href="/mission">
                   Our mission & values <ArrowUpRight />
                 </ExternalAnchor>
               </Button>
@@ -399,7 +401,7 @@ function HomePage() {
                 <h2 className="display-heading mt-5 max-w-2xl text-[clamp(2.8rem,5vw,4.5rem)] text-primary">Growing opportunity, together.</h2>
               </div>
               <Button asChild variant="outline" className="w-fit rounded-full border-primary/25 px-5 text-primary hover:bg-secondary">
-                <ExternalAnchor href="https://www.mushungaproject.org/our-projects">
+                <ExternalAnchor href="/projects">
                   Explore all projects <ArrowUpRight />
                 </ExternalAnchor>
               </Button>
@@ -437,11 +439,11 @@ function HomePage() {
                 </blockquote>
                 <div className="mt-9 flex flex-wrap items-center gap-5">
                   <Button asChild size="lg" className="h-13 rounded-full px-6">
-                    <ExternalAnchor href="https://www.mushungaproject.org/sponsor-a-child">
+                    <ExternalAnchor href="/sponsor">
                       Start sponsoring <ArrowUpRight />
                     </ExternalAnchor>
                   </Button>
-                  <ExternalAnchor href="https://www.mushungaproject.org/ways-to-give" className="text-link text-primary">
+                  <ExternalAnchor href="/donate#ways-to-give" className="text-link text-primary">
                     Other ways to give <ArrowRight className="h-4 w-4" />
                   </ExternalAnchor>
                 </div>
@@ -477,7 +479,7 @@ function HomePage() {
                 <p className="section-kicker">From Mushunga</p>
                 <h2 className="display-heading mt-5 text-[clamp(2.8rem,5vw,4.5rem)] text-primary">The latest good news.</h2>
               </div>
-              <ExternalAnchor href="https://www.mushungaproject.org/blog" className="text-link w-fit text-primary">
+              <ExternalAnchor href="/news" className="text-link w-fit text-primary">
                 Read all updates <ArrowUpRight className="h-4 w-4" />
               </ExternalAnchor>
             </div>
@@ -512,7 +514,7 @@ function HomePage() {
               <p className="mt-6 max-w-xl text-base leading-8 text-clay-foreground/75">No matter how small your contribution, it can make a huge difference—in this generation and generations to come.</p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Button asChild size="lg" className="h-13 rounded-full bg-accent px-6 text-accent-foreground hover:bg-sun">
-                  <ExternalAnchor href="https://www.mushungaproject.org/donate">Make a donation <ArrowUpRight /></ExternalAnchor>
+                  <ExternalAnchor href="/donate">Make a donation <ArrowUpRight /></ExternalAnchor>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="h-13 rounded-full border-clay-foreground/35 bg-transparent px-6 text-clay-foreground hover:bg-clay-foreground/10 hover:text-clay-foreground">
                   <a href="mailto:support@mushungaproject.org">Talk to our team <Mail /></a>
@@ -551,7 +553,7 @@ function HomePage() {
                 {navigation.slice(0, 4).map((item) => (
                   <a key={item.href} href={item.href} className="text-sm text-primary-foreground/70 transition-colors hover:text-accent">{item.label}</a>
                 ))}
-                <ExternalAnchor href="https://www.mushungaproject.org/donate" className="text-sm text-primary-foreground/70 transition-colors hover:text-accent">Donate</ExternalAnchor>
+                <ExternalAnchor href="/donate" className="text-sm text-primary-foreground/70 transition-colors hover:text-accent">Donate</ExternalAnchor>
               </nav>
             </div>
             <div>

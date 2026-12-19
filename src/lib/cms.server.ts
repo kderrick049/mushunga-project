@@ -19,10 +19,15 @@ export async function assertAdmin(client: SupabaseClient<Database>, userId: stri
   const { data, error } = await client.rpc("has_role", { _user_id: userId, _role: "admin" });
   if (error || !data) throw new Error("Administrator access required.");
 }
-export async function photoResolver(client: SupabaseClient<Database>, values: string[]) {
+// Photo files are not readable directly by visitors or signed-in accounts. Viewing links are
+// created here on the server, only for photos named in content the caller was already allowed to read.
+export async function photoResolver(_client: SupabaseClient<Database>, values: string[]) {
   const paths = [...new Set(values.filter((v) => v.startsWith("storage:")).map((v) => v.slice(8)))];
   if (!paths.length) return (v: string) => v;
-  const { data, error } = await client.storage.from("website-photos").createSignedUrls(paths, 3600);
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin.storage
+    .from("website-photos")
+    .createSignedUrls(paths, 3600);
   if (error) throw new Error("Photos could not be loaded.");
   const map = new Map((data ?? []).map((r) => [`storage:${r.path}`, r.signedUrl]));
   return (v: string) => map.get(v) ?? v;

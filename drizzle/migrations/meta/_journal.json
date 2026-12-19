@@ -8,6 +8,13 @@
       "when": 1797242942615,
       "tag": "0000_website_management",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797671195242,
+      "tag": "0001_restrict_website_photo_reads",
+      "breakpoints": true
     }
   ]
 }

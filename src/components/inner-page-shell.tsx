@@ -1,3 +1,4 @@
+import mushungaLogo from "@/assets/mushunga-logo.png.asset.json";
 import { SiteText, ManagedImage } from "@/components/site-content";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Mail, Menu, X } from "lucide-react";
@@ -19,34 +20,13 @@ function InnerBrand() {
       className="inline-flex items-center gap-3"
       aria-label="Mushunga Community Project home"
     >
-      <svg viewBox="0 0 56 42" className="h-10 w-13 shrink-0" fill="none" aria-hidden="true">
-        <path
-          d="M3 34 17 10l12 19"
-          className="stroke-clay"
-          strokeWidth="3.2"
-          strokeLinejoin="round"
-        />
-        <path
-          d="m16 34 14-25 13 25"
-          className="stroke-primary"
-          strokeWidth="3.2"
-          strokeLinejoin="round"
-        />
-        <path
-          d="m32 34 9-15 12 15"
-          className="stroke-accent"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-      </svg>
-      <span className="flex flex-col">
-        <span className="font-display text-[1.35rem] font-semibold leading-none tracking-[-0.035em] text-primary">
-          MUSHUNGA
-        </span>
-        <span className="mt-1.5 text-[0.54rem] font-bold uppercase tracking-[0.24em] text-muted-foreground">
-          <SiteText original="Community Project" />
-        </span>
-      </span>
+      <img
+        src={mushungaLogo.url}
+        alt="Mushunga Community Project"
+        width={1052}
+        height={145}
+        className="h-auto w-[210px] shrink-0 sm:w-[250px]"
+      />
     </Link>
   );
 }

@@ -1,3 +1,4 @@
+import mushungaLogo from "@/assets/mushunga-logo.png.asset.json";
 import { SiteText, ManagedImage, useWebsite } from "@/components/site-content";
 import { createFileRoute } from "@tanstack/react-router";
 import {
@@ -146,46 +147,20 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-function Brand({ light = false }: { light?: boolean }) {
+function Brand() {
   return (
     <a
       href="#top"
       className="group inline-flex items-center gap-3"
       aria-label="Mushunga Community Project home"
     >
-      <svg viewBox="0 0 56 42" className="h-10 w-13 shrink-0" fill="none" aria-hidden="true">
-        <g
-          className={light ? "text-clay-foreground" : "text-clay"}
-          stroke="currentColor"
-          strokeWidth="3.2"
-          strokeLinejoin="round"
-        >
-          <path d="M3 34 17 10l12 19" />
-        </g>
-        <g
-          className={light ? "text-accent" : "text-primary"}
-          stroke="currentColor"
-          strokeWidth="3.2"
-          strokeLinejoin="round"
-        >
-          <path d="m16 34 14-25 13 25" />
-        </g>
-        <g className="text-accent" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round">
-          <path d="m32 34 9-15 12 15" />
-        </g>
-      </svg>
-      <span className="flex flex-col">
-        <span
-          className={`font-display text-[1.35rem] font-semibold leading-none tracking-[-0.035em] ${light ? "text-primary-foreground" : "text-primary"}`}
-        >
-          MUSHUNGA
-        </span>
-        <span
-          className={`mt-1.5 text-[0.54rem] font-bold uppercase tracking-[0.24em] ${light ? "text-primary-foreground/70" : "text-muted-foreground"}`}
-        >
-          <SiteText original="Community Project" />
-        </span>
-      </span>
+      <img
+        src={mushungaLogo.url}
+        alt="Mushunga Community Project"
+        width={1052}
+        height={145}
+        className="h-auto w-[210px] shrink-0 sm:w-[250px]"
+      />
     </a>
   );
 }
@@ -748,7 +723,7 @@ function HomePage() {
         <div className="site-container py-14 sm:py-16">
           <div className="grid gap-12 border-b border-primary-foreground/15 pb-12 md:grid-cols-2 lg:grid-cols-[1.35fr_0.65fr_1fr]">
             <div>
-              <Brand light />
+              <Brand />
               <p className="mt-6 max-w-sm text-sm leading-7 text-primary-foreground/65">
                 <SiteText original="Compassion, education, and shared responsibility for a future where every child can thrive." />
               </p>

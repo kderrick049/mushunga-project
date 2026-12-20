@@ -1,5 +1,6 @@
 import mushungaLogo from "@/assets/mushunga-logo.png.asset.json";
-import { SiteText, ManagedImage } from "@/components/site-content";
+import { SiteText } from "@/components/site-content";
+import { DONORBOX_URL } from "@/lib/site-info";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Mail, Menu, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -40,7 +41,7 @@ export function InnerPageShell({ children }: { children: ReactNode }) {
         <div className="site-container flex min-h-9 items-center justify-between gap-4 py-2 text-[0.68rem] font-semibold tracking-wide sm:text-xs">
           <p className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            <SiteText original="100% of funds go directly to the community" />
+            <SiteText original="Registered UK Charity No. 1215211" />
           </p>
           <a
             href="mailto:support@mushungaproject.org"
@@ -67,9 +68,9 @@ export function InnerPageShell({ children }: { children: ReactNode }) {
           </nav>
           <div className="flex items-center gap-2">
             <Button asChild className="hidden rounded-full px-5 sm:inline-flex">
-              <Link to="/donate">
+              <a href={DONORBOX_URL} target="_blank" rel="noreferrer">
                 Donate now <ArrowUpRight />
-              </Link>
+              </a>
             </Button>
             <button
               type="button"
@@ -106,45 +107,20 @@ export function InnerPageShell({ children }: { children: ReactNode }) {
                 </Link>
               ))}
               <Button asChild className="mt-5 h-12 rounded-full">
-                <Link to="/donate" onClick={() => setOpen(false)}>
+                <a
+                  href={DONORBOX_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setOpen(false)}
+                >
                   Donate now <ArrowUpRight />
-                </Link>
+                </a>
               </Button>
             </div>
           </nav>
         )}
       </header>
       <main>{children}</main>
-      <footer className="bg-primary py-10 text-primary-foreground">
-        <div className="site-container flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="font-display text-2xl font-medium">
-              <SiteText original="Every act of care helps a story change." />
-            </p>
-            <p className="mt-2 text-xs text-primary-foreground/55">
-              © {new Date().getFullYear()}
-              <SiteText original=" Mushunga Community Project" />
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-5 text-xs font-bold">
-            <Link to="/" className="text-primary-foreground/70 hover:text-accent">
-              Homepage
-            </Link>
-            <a
-              href="mailto:support@mushungaproject.org"
-              className="text-primary-foreground/70 hover:text-accent"
-            >
-              Contact us
-            </a>
-            <Link to="/donate" className="text-accent hover:text-sun">
-              Donate
-            </Link>
-            <Link to="/admin" className="text-primary-foreground/70">
-              Team access
-            </Link>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

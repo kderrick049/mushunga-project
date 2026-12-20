@@ -1,3 +1,5 @@
+import donatePhoto from "@/assets/photos/donate-children-900x900.jpg.asset.json";
+import { GiftAidNote } from "@/components/gift-aid-note";
 import { SiteText, ManagedImage } from "@/components/site-content";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, BookOpen, Building2, HeartHandshake, Utensils } from "lucide-react";
@@ -5,10 +7,10 @@ import { ArrowUpRight, BookOpen, Building2, HeartHandshake, Utensils } from "luc
 import { InnerPageShell, PageIntro } from "@/components/inner-page-shell";
 import { Button } from "@/components/ui/button";
 import { createPageHead } from "@/lib/page-head";
+import { DONORBOX_URL } from "@/lib/site-info";
 
-const hero =
-  "https://static.wixstatic.com/media/62770a_805ec10118384ebab10c9dccb808b184~mv2.jpg/v1/fill/w_900,h_900,al_c,q_90,enc_avif,quality_auto/62770a_805ec10118384ebab10c9dccb808b184~mv2.jpg";
-const payment = "https://donorbox.org/mushunga-project-donations";
+const hero = donatePhoto.url;
+const payment = DONORBOX_URL;
 const ways = [
   {
     title: "Sponsor a child",
@@ -86,6 +88,7 @@ function DonatePage() {
             <p className="mt-4 text-xs text-primary-foreground/50">
               <SiteText original="Secure payment through Donorbox. One-time and monthly gifts are available." />
             </p>
+            <GiftAidNote className="mt-5 border-primary-foreground/20 text-primary-foreground/80" />
           </div>
         </div>
       </section>
@@ -97,27 +100,23 @@ function DonatePage() {
         <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
           {ways.map((way) => {
             const Icon = way.icon;
-            const content = (
-              <>
+            return (
+              <article key={way.title} className="bg-card p-7 sm:p-9">
                 <Icon className="h-7 w-7 text-clay" strokeWidth={1.6} />
                 <h3 className="mt-5 font-display text-3xl font-medium text-primary">{way.title}</h3>
                 <p className="mt-3 max-w-md text-sm leading-7 text-muted-foreground">{way.text}</p>
-                <span className="text-link mt-5 text-primary">
-                  {way.internal ? "Learn about sponsorship" : "Give to this work"}
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
-              </>
-            );
-            return (
-              <article key={way.title} className="bg-card p-7 sm:p-9">
                 {way.internal ? (
-                  <Link to="/sponsor" className="block">
-                    {content}
+                  <Link to="/sponsor" className="text-link mt-5 text-primary">
+                    Learn about sponsorship
+                    <ArrowUpRight className="h-4 w-4" />
                   </Link>
                 ) : (
-                  <a href={payment} target="_blank" rel="noreferrer" className="block">
-                    {content}
-                  </a>
+                  <Button asChild className="mt-6 rounded-full px-5">
+                    <a href={payment} target="_blank" rel="noreferrer">
+                      Give to this work
+                      <ArrowUpRight />
+                    </a>
+                  </Button>
                 )}
               </article>
             );

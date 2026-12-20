@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { InnerPageShell } from "@/components/inner-page-shell";
 import { Button } from "@/components/ui/button";
+import { DONORBOX_URL } from "@/lib/site-info";
 
 type ArticleSection = { title: string; paragraphs: string[] };
 type GalleryImage = { src: string; alt: string };
@@ -40,8 +41,8 @@ export function ArticlePage({ title, summary, cover, sections, gallery = [] }: {
             <h2 className="display-heading text-4xl text-primary sm:text-5xl">Be part of the next story.</h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-muted-foreground">Your support helps create more opportunities, more milestones, and more reasons to hope.</p>
             <div className="mt-7 flex flex-wrap justify-center gap-4">
-              <Button asChild className="rounded-full px-6"><Link to="/sponsor">Sponsor a child <ArrowUpRight /></Link></Button>
-              <Button asChild variant="outline" className="rounded-full border-primary/25 text-primary"><Link to="/donate">Make a donation</Link></Button>
+              <Button asChild className="rounded-full px-6"><a href={DONORBOX_URL} target="_blank" rel="noreferrer">Sponsor a child <ArrowUpRight /></a></Button>
+              <Button asChild variant="outline" className="rounded-full border-primary/25 text-primary"><a href={DONORBOX_URL} target="_blank" rel="noreferrer">Make a donation</a></Button>
             </div>
           </div>
         </div>

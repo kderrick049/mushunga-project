@@ -13,3 +13,5 @@
 - [x] Add sponsorship enquiries, a private inbox and owner notifications.
 - [x] Verify public pages, persistence and access restrictions.
 - [x] Assign the first administrator to the owner’s confirmed account.
+- [x] Apply the board’s feedback: charity footer, privacy policy, Gift Aid, prices, motto, Donorbox buttons, own photo copies, old-link redirects.
+- [ ] Confirm how long sponsorship enquiries are kept (privacy policy currently says 24 months).

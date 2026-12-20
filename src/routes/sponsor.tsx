@@ -1,3 +1,5 @@
+import sponsorPhoto from "@/assets/photos/sponsor-children-1600x760.jpg.asset.json";
+import { GiftAidNote } from "@/components/gift-aid-note";
 import { SponsorshipEnquiry } from "@/components/sponsorship-enquiry";
 import { SiteText, ManagedImage } from "@/components/site-content";
 import { createFileRoute } from "@tanstack/react-router";
@@ -6,9 +8,9 @@ import { ArrowUpRight, Check, Mail } from "lucide-react";
 import { InnerPageShell, PageIntro } from "@/components/inner-page-shell";
 import { Button } from "@/components/ui/button";
 import { createPageHead } from "@/lib/page-head";
+import { DONORBOX_URL, SPONSORSHIP_PRICES } from "@/lib/site-info";
 
-const hero =
-  "https://static.wixstatic.com/media/62770a_a5a1021e4c2b43a881243bb2130703a1~mv2.jpg/v1/fill/w_1600,h_760,al_t,q_90,enc_avif,quality_auto/62770a_a5a1021e4c2b43a881243bb2130703a1~mv2.jpg";
+const hero = sponsorPhoto.url;
 const benefits = [
   "Daily nutritious meals",
   "School tuition and supplies",
@@ -34,6 +36,28 @@ function SponsorPage() {
         title="Change a child’s tomorrow, today."
         text="Every child deserves love, education, and the chance to dream. Your steady monthly support helps make that possible."
       />
+      <section className="site-container max-w-4xl pb-14 text-center sm:pb-20">
+        <p className="mx-auto max-w-3xl font-display text-2xl leading-snug text-primary sm:text-3xl">
+          Sponsorship at Mushunga is a direct link. 100% of your monthly gift provides tuition,
+          medical care, and nutrition. You aren’t just funding a life, you are witnessing one.
+        </p>
+        <div className="mt-9 grid gap-5 sm:grid-cols-2">
+          {SPONSORSHIP_PRICES.map((price) => (
+            <div
+              key={price.level}
+              className="rounded-2xl border border-border bg-card p-7 shadow-[var(--shadow-soft)] sm:p-9"
+            >
+              <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.17em] text-clay">
+                {price.level}
+              </p>
+              <p className="mt-4 font-display text-6xl font-medium tracking-tight text-primary">
+                ${price.monthlyUsd}
+              </p>
+              <p className="mt-2 text-sm font-semibold text-muted-foreground">a month</p>
+            </div>
+          ))}
+        </div>
+      </section>
       <div className="site-container image-frame aspect-[16/8] rounded-2xl">
         <ManagedImage
           src={hero}
@@ -75,11 +99,7 @@ function SponsorPage() {
             <SiteText original="Start your sponsorship today. Choose a monthly gift through our secure donation partner and give a child consistent care and hope." />
           </p>
           <Button asChild size="lg" className="mt-6 h-13 rounded-full px-6">
-            <a
-              href="https://donorbox.org/mushunga-project-donations"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={DONORBOX_URL} target="_blank" rel="noreferrer">
               <SiteText original="Choose monthly sponsorship " />
               <ArrowUpRight />
             </a>
@@ -87,6 +107,7 @@ function SponsorPage() {
           <p className="mt-4 text-xs leading-5 text-primary/60">
             <SiteText original="You’ll continue to Donorbox to complete your gift securely." />
           </p>
+          <GiftAidNote className="mt-5 border-primary/20 text-primary/80" />
         </div>
       </section>
       <section className="site-container mb-20 rounded-2xl border border-border p-7 text-center sm:p-10">

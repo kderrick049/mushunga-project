@@ -1,37 +1,36 @@
 import mushungaLogo from "@/assets/mushunga-logo.png.asset.json";
+import childSponsorshipPhoto from "@/assets/photos/child-sponsorship-900x1000.jpg.asset.json";
+import homeChildrenPhoto from "@/assets/photos/home-children-full.jpg.asset.json";
+import merryfieldFarmPhoto from "@/assets/photos/merryfield-farm-800x900.jpg.asset.json";
+import placeToCallHomePhoto from "@/assets/photos/place-to-call-home-800x900.jpg.asset.json";
+import schoolCommunityPhoto from "@/assets/photos/school-community-1200x700.jpg.asset.json";
+import smilingChildrenPhoto from "@/assets/photos/smiling-children-900x900.jpg.asset.json";
 import { SiteText, ManagedImage, useWebsite } from "@/components/site-content";
+import { CHARITY, DONORBOX_URL, MOTTO } from "@/lib/site-info";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
   Check,
-  Facebook,
   HeartHandshake,
-  Instagram,
-  Linkedin,
   Mail,
-  MapPin,
   Menu,
   Stethoscope,
   Utensils,
   X,
-  Youtube,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 
 const images = {
-  hero: "https://static.wixstatic.com/media/62770a_f8b1c1d07eaa4e1eac1aee52b95354fb~mv2.jpg",
-  children:
-    "https://static.wixstatic.com/media/62770a_d1885837cd8c4b26a273501b3c7c6150~mv2.jpg/v1/fill/w_900,h_900,fp_0.49_0.38,q_90,enc_avif,quality_auto/62770a_d1885837cd8c4b26a273501b3c7c6150~mv2.jpg",
-  school:
-    "https://static.wixstatic.com/media/62770a_0288df705cff4a6bb5457ef6f185d0a4~mv2.jpg/v1/fill/w_1200,h_700,al_c,q_90,enc_avif,quality_auto/62770a_0288df705cff4a6bb5457ef6f185d0a4~mv2.jpg",
-  farm: "https://static.wixstatic.com/media/62770a_a5c2d62ca4aa4709837f6ce3671a6133~mv2.jpg/v1/fill/w_800,h_900,fp_0.47_0.39,q_90,enc_avif,quality_auto/62770a_a5c2d62ca4aa4709837f6ce3671a6133~mv2.jpg",
-  home: "https://static.wixstatic.com/media/62770a_2917ec649e354fccbef0fda5ee58ee1e~mv2.jpg/v1/fill/w_800,h_900,fp_0.54_0.39,q_90,enc_avif,quality_auto/62770a_2917ec649e354fccbef0fda5ee58ee1e~mv2.jpg",
-  sponsor:
-    "https://static.wixstatic.com/media/62770a_58217fef0db545aca6e1c84343f17458~mv2.jpg/v1/fill/w_900,h_1000,al_c,q_90,enc_avif,quality_auto/62770a_58217fef0db545aca6e1c84343f17458~mv2.jpg",
+  hero: homeChildrenPhoto.url,
+  children: smilingChildrenPhoto.url,
+  school: schoolCommunityPhoto.url,
+  farm: merryfieldFarmPhoto.url,
+  home: placeToCallHomePhoto.url,
+  sponsor: childSponsorshipPhoto.url,
 };
 
 const navigation = [
@@ -69,60 +68,6 @@ const programs = [
   },
 ];
 
-const projects = [
-  {
-    title: "Victorious Community School",
-    category: "Education",
-    description:
-      "A safe, consistent place to learn, with committed teachers and a growing school community.",
-    image: images.school,
-    position: "object-center",
-  },
-  {
-    title: "Merryfield Farm",
-    category: "Self-reliance",
-    description:
-      "A growing farm and bumper harvests helping build a more sustainable future for the community.",
-    image: images.farm,
-    position: "object-center",
-  },
-  {
-    title: "A place to call home",
-    category: "Future plans",
-    description:
-      "Working toward safe housing, clean water, and essential infrastructure that uplifts everyone.",
-    image: images.home,
-    position: "object-center",
-  },
-];
-
-const news = [
-  {
-    title: "Four Years of VCS, a Growing Farm & New Grants",
-    summary:
-      "Celebrating four years of learning, a bumper bean harvest, classroom plans, and new grants for teachers and solar power.",
-    image:
-      "https://static.wixstatic.com/media/62770a_1e80b463259a406dbf71dee2da3d2123~mv2.jpg/v1/fill/w_700,h_500,fp_0.50_0.50,q_90,enc_avif,quality_auto/62770a_1e80b463259a406dbf71dee2da3d2123~mv2.jpg",
-    href: "/news/four-years",
-  },
-  {
-    title: "A New Term, New Opportunities & Important Milestones",
-    summary:
-      "A new school term, four newly sponsored children, and two Senior Four candidates reaching an important milestone.",
-    image:
-      "https://static.wixstatic.com/media/62770a_1067a501caff4dfa978f3d9d636ac498~mv2.jpeg/v1/fill/w_700,h_500,fp_0.50_0.50,q_90,enc_avif,quality_auto/62770a_1067a501caff4dfa978f3d9d636ac498~mv2.jpeg",
-    href: "/news/september-update",
-  },
-  {
-    title: "A New Teacher, New Opportunity, and Hope for Every Child",
-    summary:
-      "Meet Teacher Robert and discover how child sponsorship is changing lives across the Mushunga community.",
-    image:
-      "https://static.wixstatic.com/media/62770a_7e186f766b0e4a389001b55a927fd90a~mv2.jpg/v1/fill/w_700,h_500,fp_0.50_0.50,q_90,enc_avif,quality_auto/62770a_7e186f766b0e4a389001b55a927fd90a~mv2.jpg",
-    href: "/news/june-update",
-  },
-];
-
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -139,9 +84,7 @@ export const Route = createFileRoute("/")({
           "Community-led care, education, and opportunity for children in Ibanda, Uganda. See the work and be part of a child's story.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: images.hero },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: images.hero },
     ],
   }),
   component: HomePage,
@@ -209,7 +152,7 @@ function HomePage() {
         <div className="site-container flex min-h-9 items-center justify-between gap-4 py-2 text-[0.68rem] font-semibold tracking-wide sm:text-xs">
           <p className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            <SiteText original="100% of funds go directly to the community" />
+            <SiteText original="Registered UK Charity No. 1215211" />
           </p>
           <a
             href="mailto:support@mushungaproject.org"
@@ -237,7 +180,7 @@ function HomePage() {
           </nav>
           <div className="flex items-center gap-2">
             <Button asChild className="hidden rounded-full px-5 sm:inline-flex">
-              <ExternalAnchor href="/donate">
+              <ExternalAnchor href={DONORBOX_URL}>
                 Donate now <ArrowUpRight />
               </ExternalAnchor>
             </Button>
@@ -269,7 +212,7 @@ function HomePage() {
                 </a>
               ))}
               <Button asChild className="mt-5 h-12 rounded-full">
-                <ExternalAnchor href="/donate">
+                <ExternalAnchor href={DONORBOX_URL}>
                   Donate now <ArrowUpRight />
                 </ExternalAnchor>
               </Button>
@@ -298,7 +241,7 @@ function HomePage() {
                   size="lg"
                   className="h-13 rounded-full bg-clay px-6 text-clay-foreground shadow-sm hover:bg-clay/90"
                 >
-                  <ExternalAnchor href="/sponsor">
+                  <ExternalAnchor href={DONORBOX_URL}>
                     <SiteText original="Sponsor a child " />
                     <ArrowUpRight />
                   </ExternalAnchor>
@@ -334,7 +277,7 @@ function HomePage() {
               <div className="hero-arch image-frame relative aspect-[4/5] max-h-[43rem] w-full">
                 <ManagedImage
                   src={images.hero}
-                  alt="Children from the Mushunga community standing together"
+                  alt="Children supported by the project standing together"
                   className="h-full w-full object-cover object-[53%_center]"
                   fetchPriority="high"
                 />
@@ -368,18 +311,21 @@ function HomePage() {
         <section className="bg-primary text-primary-foreground" aria-label="Our impact at a glance">
           <div className="site-container grid divide-y divide-primary-foreground/15 py-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:py-0">
             {[
-              { value: "100%", label: "of funds support the community" },
+              { value: "Registered UK Charity", label: `Charity No. ${CHARITY.number}` },
               { value: "4 years", label: "of learning at Victorious Community School" },
-              { value: "4 countries", label: "represented on our international board" },
+              {
+                value: "UK, USA, Australia and Uganda",
+                label: "represented on our international board",
+              },
             ].map((stat) => (
               <div
                 key={stat.value}
-                className="flex items-center gap-5 py-7 sm:block sm:px-8 sm:py-9 sm:text-center first:sm:pl-0 last:sm:pr-0"
+                className="py-6 sm:px-8 sm:py-9 sm:text-center first:sm:pl-0 last:sm:pr-0"
               >
-                <p className="min-w-28 font-display text-4xl font-medium tracking-tight text-accent sm:min-w-0 sm:text-5xl">
+                <p className="font-display text-2xl font-medium leading-tight tracking-tight text-accent sm:text-[1.75rem] lg:text-3xl">
                   {stat.value}
                 </p>
-                <p className="text-xs font-medium leading-5 text-primary-foreground/70 sm:mx-auto sm:mt-2 sm:max-w-52">
+                <p className="mt-2 text-xs font-medium leading-5 text-primary-foreground/70 sm:mx-auto sm:max-w-52">
                   {stat.label}
                 </p>
               </div>
@@ -393,7 +339,7 @@ function HomePage() {
               <div className="image-frame aspect-[4/4.6] rounded-2xl">
                 <ManagedImage
                   src={images.children}
-                  alt="Two smiling children in the Mushunga community"
+                  alt="Two smiling children"
                   className="h-full w-full object-cover"
                   loading="lazy"
                 />
@@ -401,7 +347,7 @@ function HomePage() {
               <div className="image-frame absolute bottom-0 right-0 aspect-[4/3] w-[58%] rounded-xl border-[6px] border-background shadow-lg">
                 <ManagedImage
                   src={images.school}
-                  alt="Students and teachers outside Victorious Community School"
+                  alt="Students and teachers outside their school"
                   className="h-full w-full object-cover"
                   loading="lazy"
                 />
@@ -422,6 +368,15 @@ function HomePage() {
               <p className="mt-4 text-base leading-8 text-muted-foreground">
                 <SiteText original="Our vision is a future where every child thrives, families are empowered, and poverty no longer defines opportunity." />
               </p>
+              <p className="mt-4 text-base leading-8 text-muted-foreground">
+                <SiteText original="We are a faith-driven community project, committed to transforming lives through education, nourishment, and compassion." />
+              </p>
+              <div className="mt-7 border-l-2 border-clay pl-5">
+                <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.17em] text-clay">
+                  Our motto
+                </p>
+                <p className="mt-1 font-display text-2xl italic text-primary sm:text-3xl">{MOTTO}</p>
+              </div>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {[
                   "Local leadership",
@@ -524,7 +479,7 @@ function HomePage() {
                   <div className="image-frame aspect-[4/4.6] rounded-xl">
                     <ManagedImage
                       src={project.image}
-                      alt={project.title}
+                      alt=""
                       className={`h-full w-full object-cover ${project.position}`}
                       loading="lazy"
                     />
@@ -573,7 +528,7 @@ function HomePage() {
                 </blockquote>
                 <div className="mt-9 flex flex-wrap items-center gap-5">
                   <Button asChild size="lg" className="h-13 rounded-full px-6">
-                    <ExternalAnchor href="/sponsor">
+                    <ExternalAnchor href={DONORBOX_URL}>
                       <SiteText original="Start sponsoring " />
                       <ArrowUpRight />
                     </ExternalAnchor>
@@ -591,9 +546,14 @@ function HomePage() {
         <section className="relative overflow-hidden bg-primary py-20 text-primary-foreground sm:py-28">
           <div className="contour-lines absolute inset-0 opacity-30" aria-hidden="true" />
           <div className="site-container relative grid items-center gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-24">
-            <div className="flex items-center justify-center lg:justify-start">
-              <p className="font-display text-[9rem] font-medium leading-none tracking-[-0.08em] text-accent sm:text-[12rem]">
-                100<span className="text-[0.45em]">%</span>
+            <div>
+              <p className="font-display text-[clamp(3.2rem,7vw,5.5rem)] font-medium leading-[0.95] tracking-tight text-accent">
+                Registered
+                <br />
+                UK Charity
+              </p>
+              <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.16em] text-primary-foreground/70">
+                Charity No. {CHARITY.number} · {CHARITY.jurisdiction}
               </p>
             </div>
             <div>
@@ -697,7 +657,7 @@ function HomePage() {
                   size="lg"
                   className="h-13 rounded-full bg-accent px-6 text-accent-foreground hover:bg-sun"
                 >
-                  <ExternalAnchor href="/donate">
+                  <ExternalAnchor href={DONORBOX_URL}>
                     <SiteText original="Make a donation " />
                     <ArrowUpRight />
                   </ExternalAnchor>
@@ -719,108 +679,6 @@ function HomePage() {
         </section>
       </main>
 
-      <footer id="contact" className="bg-primary text-primary-foreground">
-        <div className="site-container py-14 sm:py-16">
-          <div className="grid gap-12 border-b border-primary-foreground/15 pb-12 md:grid-cols-2 lg:grid-cols-[1.35fr_0.65fr_1fr]">
-            <div>
-              <Brand />
-              <p className="mt-6 max-w-sm text-sm leading-7 text-primary-foreground/65">
-                <SiteText original="Compassion, education, and shared responsibility for a future where every child can thrive." />
-              </p>
-              <div className="mt-6 flex gap-2">
-                {[
-                  {
-                    label: "Instagram",
-                    href: "https://instagram.com/mushunga_project",
-                    icon: Instagram,
-                  },
-                  {
-                    label: "Facebook",
-                    href: "https://www.facebook.com/mushungaproject.org",
-                    icon: Facebook,
-                  },
-                  {
-                    label: "YouTube",
-                    href: "https://www.youtube.com/@MushungaCommunityProject",
-                    icon: Youtube,
-                  },
-                  {
-                    label: "LinkedIn",
-                    href: "https://linkedin.com/mushunga-community-project",
-                    icon: Linkedin,
-                  },
-                ].map((social) => {
-                  const Icon = social.icon;
-                  return (
-                    <ExternalAnchor
-                      key={social.label}
-                      href={social.href}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-primary-foreground/20 text-primary-foreground/75 transition-colors hover:border-accent hover:text-accent"
-                    >
-                      <span className="sr-only">{social.label}</span>
-                      <Icon className="h-4 w-4" />
-                    </ExternalAnchor>
-                  );
-                })}
-              </div>
-            </div>
-            <div>
-              <h2 className="text-xs font-extrabold uppercase tracking-[0.16em] text-accent">
-                Explore
-              </h2>
-              <nav className="mt-5 flex flex-col items-start gap-3" aria-label="Footer navigation">
-                {navigation.slice(0, 4).map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    className="text-sm text-primary-foreground/70 transition-colors hover:text-accent"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-                <ExternalAnchor
-                  href="/donate"
-                  className="text-sm text-primary-foreground/70 transition-colors hover:text-accent"
-                >
-                  Donate
-                </ExternalAnchor>
-                <ExternalAnchor href="/admin" className="text-sm text-primary-foreground/70">
-                  Team access
-                </ExternalAnchor>
-              </nav>
-            </div>
-            <div>
-              <h2 className="text-xs font-extrabold uppercase tracking-[0.16em] text-accent">
-                Get in touch
-              </h2>
-              <div className="mt-5 space-y-5 text-sm leading-6 text-primary-foreground/70">
-                <p className="flex gap-3">
-                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-accent" />
-                  P.O. Box 273
-                  <br />
-                  <SiteText original="Ishongororo, Ibanda, Uganda" />
-                </p>
-                <a
-                  href="mailto:support@mushungaproject.org"
-                  className="flex items-center gap-3 break-all transition-colors hover:text-accent"
-                >
-                  <Mail className="h-4 w-4 shrink-0 text-accent" />
-                  <SiteText original="support@mushungaproject.org" />
-                </a>
-              </div>
-            </div>
-          </div>
-          <div className="flex flex-col gap-3 pt-7 text-[0.68rem] font-medium text-primary-foreground/45 sm:flex-row sm:items-center sm:justify-between">
-            <p>
-              © {new Date().getFullYear()}
-              <SiteText original=" Mushunga Community Project. All rights reserved." />
-            </p>
-            <p>
-              <SiteText original="Every act of care helps a story change." />
-            </p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

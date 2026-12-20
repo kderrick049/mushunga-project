@@ -1,4 +1,5 @@
 import { websiteQuery } from "@/lib/cms-query";
+import { SiteFooter } from "@/components/site-footer";
 import { TeamSession } from "@/components/team-session";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -138,6 +139,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <TeamSession>
         <Outlet />
+        <SiteFooter />
       </TeamSession>
     </QueryClientProvider>
   );

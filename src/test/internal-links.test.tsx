@@ -9,7 +9,7 @@ describe("Internal website navigation", () => {
     expect(homepage).not.toContain("https://mushungaproject.org");
   });
 
-  it.each(["/mission", "/projects", "/sponsor", "/donate", "/news/four-years", "/news/september-update", "/news/june-update"])(
+  it.each(["/mission", "/projects", "/donate#ways-to-give"])(
     "uses an internal destination for %s",
     (path) => {
       const homepage = readFileSync("src/routes/index.tsx", "utf8");

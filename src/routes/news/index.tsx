@@ -8,7 +8,6 @@ export const Route = createFileRoute("/news/")({
     createPageHead(
       "Community News | Mushunga Community Project",
       "Read the latest stories, school milestones, farm updates, and sponsorship news from Mushunga Community Project.",
-      "https://static.wixstatic.com/media/62770a_1e80b463259a406dbf71dee2da3d2123~mv2.jpg",
     ),
   component: NewsPage,
 });

@@ -1,13 +1,14 @@
 import { SiteText, ManagedImage } from "@/components/site-content";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import missionPhoto from "@/assets/photos/mission-children-1600x700.jpg.asset.json";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Check } from "lucide-react";
 
 import { InnerPageShell, PageIntro } from "@/components/inner-page-shell";
 import { Button } from "@/components/ui/button";
 import { createPageHead } from "@/lib/page-head";
+import { DONORBOX_URL, MOTTO } from "@/lib/site-info";
 
-const hero =
-  "https://static.wixstatic.com/media/62770a_864580a9cdc745ffaa26855d052709dc~mv2.jpg/v1/fill/w_1600,h_700,al_c,q_90,enc_avif,quality_auto/62770a_864580a9cdc745ffaa26855d052709dc~mv2.jpg";
+const hero = missionPhoto.url;
 const values = [
   [
     "Love and empathy",
@@ -56,7 +57,7 @@ function MissionPage() {
       <div className="site-container image-frame aspect-[16/7] rounded-2xl">
         <ManagedImage
           src={hero}
-          alt="Children from the Mushunga community"
+          alt="Children supported by Mushunga Community Project"
           className="h-full w-full object-cover"
         />
       </div>
@@ -79,6 +80,19 @@ function MissionPage() {
         <p className="text-base leading-8 text-muted-foreground sm:text-lg">
           <SiteText original="To see a future where every child thrives, families are empowered, and poverty no longer defines opportunity—a future rooted in compassion, education, and shared responsibility." />
         </p>
+      </section>
+      <section className="site-container pb-16 sm:pb-24">
+        <div className="rounded-2xl bg-primary px-6 py-12 text-center text-primary-foreground sm:px-12 sm:py-16">
+          <p className="section-kicker section-kicker-light justify-center before:hidden">
+            Faith in action
+          </p>
+          <p className="display-heading mx-auto mt-5 max-w-3xl text-4xl italic text-accent sm:text-6xl">
+            {MOTTO}
+          </p>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-primary-foreground/75">
+            <SiteText original="Mushunga is a faith-driven community project, committed to transforming lives through education, nourishment, and compassion. Our motto guides how we treat every child, family, and supporter." />
+          </p>
+        </div>
       </section>
       <section className="bg-secondary/55 py-16 sm:py-24">
         <div className="site-container">
@@ -111,10 +125,10 @@ function MissionPage() {
           <SiteText original="Turn these values into a child’s opportunity." />
         </h2>
         <Button asChild size="lg" className="mt-7 rounded-full px-6">
-          <Link to="/sponsor">
+          <a href={DONORBOX_URL} target="_blank" rel="noreferrer">
             <SiteText original="Sponsor a child " />
             <ArrowUpRight />
-          </Link>
+          </a>
         </Button>
       </div>
     </InnerPageShell>

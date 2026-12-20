@@ -1,5 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
+import { Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { submitEnquiry } from "@/lib/cms.functions";
 import { Input } from "./ui/input";
@@ -82,6 +83,13 @@ export function SponsorshipEnquiry() {
           )}
         </form>
       )}
+      <p className="mt-6 text-xs leading-5 text-muted-foreground">
+        We use your name, email and message only to reply to your enquiry. Read our{" "}
+        <Link to="/privacy" className="font-semibold text-primary underline underline-offset-4">
+          Privacy Policy
+        </Link>
+        .
+      </p>
     </section>
   );
 }

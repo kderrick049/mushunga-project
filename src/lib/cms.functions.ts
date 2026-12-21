@@ -3,9 +3,10 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { articleSchema, projectSchema, contentSchema, enquirySchema } from "./cms-schema";
 import { publicClient, assertAdmin, photoResolver } from "./cms.server";
+import { layoutPhotos, readSettings, withPhotos } from "./design.server";
 export const getWebsiteContent = createServerFn({ method: "GET" }).handler(async () => {
   const client = publicClient();
-  const [content, projects, news] = await Promise.all([
+  const [content, projects, news, settings] = await Promise.all([
     client.from("site_content").select("*").limit(300),
     client
       .from("community_projects")
@@ -19,6 +20,7 @@ export const getWebsiteContent = createServerFn({ method: "GET" }).handler(async
       .eq("published", true)
       .order("created_at", { ascending: false })
       .limit(50),
+    readSettings(client),
   ]);
   if (content.error || projects.error || news.error)
     throw new Error("Website content could not be loaded. Please try again.");
@@ -26,8 +28,11 @@ export const getWebsiteContent = createServerFn({ method: "GET" }).handler(async
     ...(content.data ?? []).filter((r) => r.kind === "image").map((r) => r.value),
     ...(projects.data ?? []).map((r) => r.image),
     ...(news.data ?? []).map((r) => r.cover),
+    ...layoutPhotos(settings.layouts),
   ]);
   return {
+    theme: settings.theme,
+    layouts: withPhotos(settings.layouts, resolve),
     content: (content.data ?? []).map((r) => ({
       ...r,
       value: r.kind === "image" ? resolve(r.value) : r.value,
@@ -63,7 +68,7 @@ export const getAdminData = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     await assertAdmin(context.supabase, context.userId);
-    const [news, projects, content, enquiries] = await Promise.all([
+    const [news, projects, content, enquiries, settings] = await Promise.all([
       context.supabase
         .from("news_articles")
         .select("*")
@@ -76,6 +81,7 @@ export const getAdminData = createServerFn({ method: "GET" })
         .select("*")
         .order("created_at", { ascending: false })
         .limit(100),
+      readSettings(context.supabase),
     ]);
     if (news.error || projects.error || content.error || enquiries.error)
       throw new Error("Management data could not be loaded.");
@@ -85,6 +91,7 @@ export const getAdminData = createServerFn({ method: "GET" })
       projects: projects.data ?? [],
       content: content.data ?? [],
       enquiries: enquiries.data ?? [],
+      settings,
     };
   });
 export const saveArticle = createServerFn({ method: "POST" })

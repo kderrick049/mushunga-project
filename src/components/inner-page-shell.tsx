@@ -142,7 +142,9 @@ export function PageIntro({
 }) {
   return (
     <div className="site-container max-w-5xl py-16 text-center sm:py-24">
-      <p className="section-kicker justify-center before:hidden">{kicker}</p>
+      <p className="section-kicker justify-center before:hidden">
+        <SiteText original={kicker} />
+      </p>
       <h1 className="display-heading mx-auto mt-6 max-w-4xl text-[clamp(3.2rem,7vw,6.5rem)] text-primary">
         <SiteText original={title} />
       </h1>

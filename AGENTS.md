@@ -45,3 +45,10 @@ use the editor.
 ## Child directory
 - Child sponsorship functions live in src/lib/children.functions.ts with shared server queries in children.server.ts; private reads and writes verify administrator access, while public reads require published cards and guardian consent.
 - Child lists use database filtering and 12-card pagination with URL search state so the growing directory remains navigable without loading every record.
+
+## Self-service design
+- Colours, fonts and each page's section order, hidden sections and added sections are stored per key in site_settings and validated by src/lib/site-design.ts; an unreadable value falls back to the original design so a bad save cannot break public pages.
+- Every public page renders its sections through PageSections with ids registered in PAGES; add new sections there and never rename an id, because saved layouts refer to them.
+- Theme values reach CSS only as validated hex colours and listed fonts, applied as variable overrides in __root; components keep using the semantic tokens.
+- Page wording goes through SiteText with a matching site_content row so administrators can edit it; charity facts in site-info.ts stay fixed.
+- The router sends the server's query cache to the browser (setupRouterSsrQueryIntegration); components may rely on loader-fetched query data being present at first render.

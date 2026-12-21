@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { ChildManagement } from "@/components/child-management";
+import { DesignEditor, PagesEditor } from "@/components/design-management";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -36,7 +37,7 @@ function AdminPage() {
   const queries = useQueryClient();
   const navigate = useNavigate();
   const [tab, setTab] = useState<
-    "News" | "Projects" | "Children" | "Website text" | "Photos" | "Enquiries"
+    "News" | "Projects" | "Children" | "Pages" | "Website text" | "Photos" | "Design" | "Enquiries"
   >("News");
   const [filter, setFilter] = useState("");
   const [article, setArticle] = useState<ArticleInput | null>(null);
@@ -155,7 +156,16 @@ function AdminPage() {
             </div>
             <nav aria-label="Management sections" className="my-8 flex flex-wrap gap-2">
               {(
-                ["News", "Projects", "Children", "Website text", "Photos", "Enquiries"] as const
+                [
+                  "News",
+                  "Projects",
+                  "Children",
+                  "Pages",
+                  "Website text",
+                  "Photos",
+                  "Design",
+                  "Enquiries",
+                ] as const
               ).map((t) => (
                 <Button
                   key={t}
@@ -185,6 +195,12 @@ function AdminPage() {
             <section className="rounded-2xl border border-border bg-background p-5 sm:p-8">
               <h2 className="mb-6 font-display text-3xl text-primary">{tab}</h2>
               {tab === "Children" && session.user && <ChildManagement userId={session.user.id} />}
+              {tab === "Pages" && (
+                <PagesEditor layouts={data.data.settings.layouts} onSaved={refresh} />
+              )}
+              {tab === "Design" && (
+                <DesignEditor theme={data.data.settings.theme} onSaved={refresh} />
+              )}
               {tab === "News" &&
                 (article ? (
                   <ArticleEditor

@@ -10,7 +10,14 @@ export function ChildDirectory() {
   const search = route.useSearch();
   const navigate = route.useNavigate();
   const filters = publicChildFilters(search.page, search.status, search.gender);
-  const { data, isFetching, error } = useQuery({
+  // "Updating" means the previous cards are still on screen while a new filter loads. A plain
+  // isFetching is also true while the page first becomes interactive, which made the browser
+  // redraw the whole page and jump.
+  const {
+    data,
+    isPlaceholderData: isFetching,
+    error,
+  } = useQuery({
     ...childrenQuery(filters),
     placeholderData: keepPreviousData,
   });

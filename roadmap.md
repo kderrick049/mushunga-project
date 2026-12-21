@@ -20,3 +20,5 @@
 - [x] Verify child filters, privacy, publishing rules and mobile display.
 - [x] Stabilize scrolling and child-filter transitions.
 - [x] Make sponsorship navigation open all children seeking sponsors and verify all four on phone and desktop.
+- [x] Let administrators change colours and fonts, reorder and hide page sections, and add their own sections on every page.
+- [x] Make the remaining fixed page wording editable and verify the editors and public pages on desktop and phone.

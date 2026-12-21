@@ -317,7 +317,8 @@ export function ContentEditor({
       className="rounded-xl border border-border p-5"
     >
       <p className="text-xs font-bold uppercase tracking-wider text-clay">
-        {row.group_name === "index" ? "Homepage" : row.group_name}
+        {{ index: "Home page", "inner-page-shell": "Top of every page" }[row.group_name] ??
+          `${row.group_name} page`}
       </p>
       {row.kind === "image" ? (
         <PhotoField label="Website photo" value={value} onChange={setValue} />

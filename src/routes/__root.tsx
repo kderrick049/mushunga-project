@@ -1,4 +1,6 @@
 import { websiteQuery } from "@/lib/cms-query";
+import { DEFAULT_THEME, fontsHref, themeCss } from "@/lib/site-design";
+import { useWebsite } from "@/components/site-content";
 import { SiteFooter } from "@/components/site-footer";
 import { TeamSession } from "@/components/team-session";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -77,9 +79,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  loader: ({ context }) =>
-    context.queryClient.ensureQueryData(websiteQuery()).then(() => undefined),
-  head: () => ({
+  loader: async ({ context }) => {
+    const site = await context.queryClient.ensureQueryData(websiteQuery());
+    return { fonts: fontsHref(site.theme) };
+  },
+  head: ({ loaderData }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -102,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap",
+        href: loaderData?.fonts ?? fontsHref(DEFAULT_THEME),
       },
       {
         rel: "stylesheet",
@@ -131,6 +135,13 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+// Colours and fonts chosen in Website Management, sent with the page so there is no flash of
+// the original design. Values are validated hex colours and listed fonts only.
+function SiteTheme() {
+  const css = themeCss(useWebsite().theme);
+  return css ? <style dangerouslySetInnerHTML={{ __html: css }} /> : null;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
@@ -138,6 +149,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <TeamSession>
+        <SiteTheme />
         <Outlet />
         <SiteFooter />
       </TeamSession>

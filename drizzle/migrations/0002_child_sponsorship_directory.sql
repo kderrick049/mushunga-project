@@ -1,0 +1,11 @@
+CREATE TABLE public.sponsorship_children (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), reference text NOT NULL UNIQUE, first_name text NOT NULL, image text NOT NULL DEFAULT '', gender text NOT NULL DEFAULT 'unspecified', status text NOT NULL DEFAULT 'seeking', photo_consent boolean NOT NULL DEFAULT false, published boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now(), CONSTRAINT child_first_name CHECK (first_name ~ '^[[:alpha:]][[:alpha:]’''-]*$'), CONSTRAINT child_reference CHECK (reference ~ '^[0-9]{3,6}$'), CONSTRAINT child_gender CHECK (gender IN ('female','male','unspecified')), CONSTRAINT child_status CHECK (status IN ('seeking','sponsored')), CONSTRAINT child_public_consent CHECK (NOT published OR photo_consent));
+CREATE INDEX sponsorship_children_public_idx ON public.sponsorship_children (published, photo_consent, status, reference);
+GRANT SELECT ON public.sponsorship_children TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.sponsorship_children TO authenticated;
+GRANT ALL ON public.sponsorship_children TO service_role;
+ALTER TABLE public.sponsorship_children ENABLE ROW LEVEL SECURITY;
+CREATE POLICY children_public_read ON public.sponsorship_children FOR SELECT TO anon USING (published AND photo_consent);
+CREATE POLICY children_authenticated_read ON public.sponsorship_children FOR SELECT TO authenticated USING ((published AND photo_consent) OR (select public.has_role((select auth.uid()), 'admin')));
+CREATE POLICY children_admin_insert ON public.sponsorship_children FOR INSERT TO authenticated WITH CHECK ((select public.has_role((select auth.uid()), 'admin')));
+CREATE POLICY children_admin_update ON public.sponsorship_children FOR UPDATE TO authenticated USING ((select public.has_role((select auth.uid()), 'admin'))) WITH CHECK ((select public.has_role((select auth.uid()), 'admin')));
+CREATE POLICY children_admin_delete ON public.sponsorship_children FOR DELETE TO authenticated USING ((select public.has_role((select auth.uid()), 'admin')));

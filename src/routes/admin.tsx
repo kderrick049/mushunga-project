@@ -1,3 +1,5 @@
+import { z } from "zod";
+import { ChildManagement } from "@/components/child-management";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -16,6 +18,10 @@ import { ArticleEditor, ProjectEditor, ContentEditor } from "@/components/admin-
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 export const Route = createFileRoute("/admin")({
+  validateSearch: z.object({
+    childPage: z.number().optional(),
+    childStatus: z.string().optional(),
+  }),
   head: () => ({
     meta: [
       { title: "Website management | Mushunga" },
@@ -29,9 +35,9 @@ function AdminPage() {
   const session = useTeamSession();
   const queries = useQueryClient();
   const navigate = useNavigate();
-  const [tab, setTab] = useState<"News" | "Projects" | "Website text" | "Photos" | "Enquiries">(
-    "News",
-  );
+  const [tab, setTab] = useState<
+    "News" | "Projects" | "Children" | "Website text" | "Photos" | "Enquiries"
+  >("News");
   const [filter, setFilter] = useState("");
   const [article, setArticle] = useState<ArticleInput | null>(null);
   const [project, setProject] = useState<ProjectInput | null>(null);
@@ -148,7 +154,9 @@ function AdminPage() {
               </div>
             </div>
             <nav aria-label="Management sections" className="my-8 flex flex-wrap gap-2">
-              {(["News", "Projects", "Website text", "Photos", "Enquiries"] as const).map((t) => (
+              {(
+                ["News", "Projects", "Children", "Website text", "Photos", "Enquiries"] as const
+              ).map((t) => (
                 <Button
                   key={t}
                   variant={tab === t ? "default" : "outline"}
@@ -176,6 +184,7 @@ function AdminPage() {
             )}
             <section className="rounded-2xl border border-border bg-background p-5 sm:p-8">
               <h2 className="mb-6 font-display text-3xl text-primary">{tab}</h2>
+              {tab === "Children" && session.user && <ChildManagement userId={session.user.id} />}
               {tab === "News" &&
                 (article ? (
                   <ArticleEditor

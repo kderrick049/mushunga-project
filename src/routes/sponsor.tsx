@@ -1,3 +1,8 @@
+import { z } from "zod";
+import { childrenQuery } from "@/lib/children-query";
+import { normalizeChildFilters } from "@/lib/children-schema";
+import { ChildDirectory } from "@/components/child-directory";
+import { ContentError, ContentNotFound } from "@/components/route-feedback";
 import sponsorPhoto from "@/assets/photos/sponsor-children-1600x760.jpg.asset.json";
 import { GiftAidNote } from "@/components/gift-aid-note";
 import { SponsorshipEnquiry } from "@/components/sponsorship-enquiry";
@@ -19,6 +24,15 @@ const benefits = [
 ];
 
 export const Route = createFileRoute("/sponsor")({
+  validateSearch: z.object({
+    page: z.number().optional(),
+    status: z.string().optional(),
+    gender: z.string().optional(),
+  }),
+  loaderDeps: ({ search }) => normalizeChildFilters(search.page, search.status, search.gender),
+  loader: ({ context, deps }) => context.queryClient.ensureQueryData(childrenQuery(deps)),
+  errorComponent: ContentError,
+  notFoundComponent: ContentNotFound,
   head: () =>
     createPageHead(
       "Sponsor a Child | Mushunga Community Project",
@@ -58,6 +72,12 @@ function SponsorPage() {
           ))}
         </div>
       </section>
+      <div className="site-container pb-6 text-center">
+        <a href="#children" className="text-link text-primary">
+          Meet the children ↓
+        </a>
+      </div>
+      <ChildDirectory />
       <div className="site-container image-frame aspect-[16/8] rounded-2xl">
         <ManagedImage
           src={hero}

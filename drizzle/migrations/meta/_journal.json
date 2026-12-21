@@ -15,6 +15,13 @@
       "when": 1797671195242,
       "tag": "0001_restrict_website_photo_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797865026141,
+      "tag": "0002_child_sponsorship_directory",
+      "breakpoints": true
     }
   ]
 }

@@ -107,6 +107,43 @@ export type Database = {
         }
         Relationships: []
       }
+      sponsorship_children: {
+        Row: {
+          created_at: string
+          first_name: string
+          gender: string
+          id: string
+          image: string
+          photo_consent: boolean
+          published: boolean
+          reference: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          first_name: string
+          gender?: string
+          id?: string
+          image?: string
+          photo_consent?: boolean
+          published?: boolean
+          reference: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          first_name?: string
+          gender?: string
+          id?: string
+          image?: string
+          photo_consent?: boolean
+          published?: boolean
+          reference?: string
+          status?: string
+        }
+        Relationships: []
+      }
       sponsorship_enquiries: {
         Row: {
           created_at: string

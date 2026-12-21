@@ -41,3 +41,7 @@ use the editor.
 - Charity details, prices, the donation link and motto live in src/lib/site-info.ts; pages import them so a board change is made once.
 - src/routes/$.tsx sends unmatched paths through src/lib/old-links.ts with 301 redirects; add old-site addresses there, never as separate route files.
 - Photos are CDN assets under src/assets/photos; stored content references them by the published https address because content image values must be https.
+
+## Child directory
+- Child sponsorship functions live in src/lib/children.functions.ts with shared server queries in children.server.ts; private reads and writes verify administrator access, while public reads require published cards and guardian consent.
+- Child lists use database filtering and 12-card pagination with URL search state so the growing directory remains navigable without loading every record.

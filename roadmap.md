@@ -15,3 +15,6 @@
 - [x] Assign the first administrator to the owner’s confirmed account.
 - [x] Apply the board’s feedback: charity footer, privacy policy, Gift Aid, prices, motto, Donorbox buttons, own photo copies, old-link redirects.
 - [x] Confirm sponsorship enquiries are kept for up to 12 months after the last contact.
+- [x] Import the confirmed child list and consented photos without Wix dependencies.
+- [x] Add the public child directory and private child management.
+- [x] Verify child filters, privacy, publishing rules and mobile display.

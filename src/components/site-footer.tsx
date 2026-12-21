@@ -72,6 +72,9 @@ export function SiteFooter() {
                 <Link
                   key={page.to}
                   to={page.to}
+                  {...(page.to === "/sponsor"
+                    ? { search: { status: "seeking", gender: "all", page: 1 }, hash: "children" }
+                    : {})}
                   className="text-sm text-primary-foreground/70 transition-colors hover:text-accent"
                 >
                   {page.label}

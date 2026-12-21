@@ -7,7 +7,7 @@ import schoolCommunityPhoto from "@/assets/photos/school-community-1200x700.jpg.
 import smilingChildrenPhoto from "@/assets/photos/smiling-children-900x900.jpg.asset.json";
 import { SiteText, ManagedImage, useWebsite } from "@/components/site-content";
 import { CHARITY, DONORBOX_URL, MOTTO } from "@/lib/site-info";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -37,7 +37,7 @@ const navigation = [
   { label: "About", href: "#about" },
   { label: "What we do", href: "#what-we-do" },
   { label: "Projects", href: "#projects" },
-  { label: "Sponsor a child", href: "#sponsor" },
+  { label: "Sponsor a child", href: "/sponsor" },
   { label: "News", href: "#news" },
 ];
 
@@ -168,15 +168,27 @@ function HomePage() {
         <div className="site-container flex h-[4.75rem] items-center justify-between gap-6">
           <Brand />
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
-            {navigation.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-[0.77rem] font-bold text-foreground/80 transition-colors hover:text-clay"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navigation.map((item) =>
+              item.href === "/sponsor" ? (
+                <Link
+                  key={item.href}
+                  to="/sponsor"
+                  search={{ status: "seeking", gender: "all", page: 1 }}
+                  hash="children"
+                  className="text-[0.77rem] font-bold text-foreground/80 transition-colors hover:text-clay"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="text-[0.77rem] font-bold text-foreground/80 transition-colors hover:text-clay"
+                >
+                  {item.label}
+                </a>
+              ),
+            )}
           </nav>
           <div className="flex items-center gap-2">
             <Button asChild className="hidden rounded-full px-5 sm:inline-flex">
@@ -201,16 +213,30 @@ function HomePage() {
             aria-label="Mobile navigation"
           >
             <div className="mx-auto flex max-w-lg flex-col">
-              {navigation.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-between border-b border-border/70 py-4 font-display text-xl font-medium"
-                >
-                  {item.label} <ArrowRight className="h-4 w-4 text-clay" />
-                </a>
-              ))}
+              {navigation.map((item) =>
+                item.href === "/sponsor" ? (
+                  <Link
+                    key={item.href}
+                    to="/sponsor"
+                    search={{ status: "seeking", gender: "all", page: 1 }}
+                    hash="children"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center justify-between border-b border-border/70 py-4 font-display text-xl font-medium"
+                  >
+                    {item.label}
+                    <ArrowRight className="h-4 w-4 text-clay" />
+                  </Link>
+                ) : (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center justify-between border-b border-border/70 py-4 font-display text-xl font-medium"
+                  >
+                    {item.label} <ArrowRight className="h-4 w-4 text-clay" />
+                  </a>
+                ),
+              )}
               <Button asChild className="mt-5 h-12 rounded-full">
                 <ExternalAnchor href={DONORBOX_URL}>
                   Donate now <ArrowUpRight />
@@ -375,7 +401,9 @@ function HomePage() {
                 <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.17em] text-clay">
                   Our motto
                 </p>
-                <p className="mt-1 font-display text-2xl italic text-primary sm:text-3xl">{MOTTO}</p>
+                <p className="mt-1 font-display text-2xl italic text-primary sm:text-3xl">
+                  {MOTTO}
+                </p>
               </div>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {[
@@ -678,7 +706,6 @@ function HomePage() {
           </div>
         </section>
       </main>
-
     </div>
   );
 }

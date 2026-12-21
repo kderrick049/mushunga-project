@@ -1,21 +1,24 @@
-import { useSuspenseQuery } from "@tanstack/react-query";
-import { getRouteApi } from "@tanstack/react-router";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
+import { getRouteApi, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { childrenQuery } from "@/lib/children-query";
-import { normalizeChildFilters, childStatusLabel } from "@/lib/children-schema";
+import { publicChildFilters, childStatusLabel } from "@/lib/children-schema";
 import { DONORBOX_URL } from "@/lib/site-info";
 import { Button } from "./ui/button";
 const route = getRouteApi("/sponsor");
 export function ChildDirectory() {
   const search = route.useSearch();
   const navigate = route.useNavigate();
-  const filters = normalizeChildFilters(search.page, search.status, search.gender);
-  const { data } = useSuspenseQuery(childrenQuery(filters));
+  const filters = publicChildFilters(search.page, search.status, search.gender);
+  const { data, isFetching, error } = useQuery({
+    ...childrenQuery(filters),
+    placeholderData: keepPreviousData,
+  });
   return (
     <section
       id="children"
       aria-label="Child sponsorship directory"
-      className="site-container py-16 sm:py-24"
+      className="site-container scroll-mt-24 py-10 sm:py-16"
     >
       <p className="section-kicker">Child sponsorship</p>
       <h2 className="display-heading mt-4 text-4xl text-primary sm:text-5xl">Meet our children</h2>
@@ -23,6 +26,18 @@ export function ChildDirectory() {
         A personal connection. A lasting opportunity. Browse the children’s cards and see who is
         seeking a sponsor.
       </p>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Button asChild variant="outline" className="rounded-full">
+          <Link
+            to="/sponsor"
+            search={{ status: "seeking", gender: "all", page: 1 }}
+            resetScroll={false}
+            hashScrollIntoView={false}
+          >
+            Show all children seeking sponsors
+          </Link>
+        </Button>
+      </div>
       <div className="my-8 flex flex-wrap gap-3">
         <label className="text-sm font-semibold">
           Sponsorship status
@@ -32,7 +47,8 @@ export function ChildDirectory() {
             onChange={(e) =>
               navigate({
                 search: (prev) => ({ ...prev, status: e.target.value, page: 1 }),
-                hash: "children",
+                resetScroll: false,
+                hashScrollIntoView: false,
               })
             }
           >
@@ -49,7 +65,8 @@ export function ChildDirectory() {
             onChange={(e) =>
               navigate({
                 search: (prev) => ({ ...prev, gender: e.target.value, page: 1 }),
-                hash: "children",
+                resetScroll: false,
+                hashScrollIntoView: false,
               })
             }
           >
@@ -59,8 +76,21 @@ export function ChildDirectory() {
           </select>
         </label>
       </div>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {data.children.map((child) => (
+      {isFetching && (
+        <p role="status" className="mb-4 text-sm">
+          Updating children…
+        </p>
+      )}
+      {error && (
+        <p role="alert" className="mb-4">
+          Children could not be loaded. Please try again.
+        </p>
+      )}
+      <div
+        aria-busy={isFetching}
+        className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      >
+        {data?.children.map((child) => (
           <article
             key={child.id}
             aria-label={`Child ${child.reference}: ${child.first_name}`}
@@ -102,7 +132,7 @@ export function ChildDirectory() {
           </article>
         ))}
       </div>
-      {!data.children.length && (
+      {data && !data.children.length && (
         <p role="status" className="rounded-xl border border-border p-8">
           No children match these filters. Try All Children or an earlier page.
         </p>
@@ -110,18 +140,26 @@ export function ChildDirectory() {
       <nav aria-label="Child directory pages" className="mt-8 flex gap-3">
         <Button
           variant="outline"
-          disabled={filters.page === 1}
+          disabled={isFetching || filters.page === 1}
           onClick={() =>
-            navigate({ search: (prev) => ({ ...prev, page: filters.page - 1 }), hash: "children" })
+            navigate({
+              search: (prev) => ({ ...prev, page: filters.page - 1 }),
+              resetScroll: false,
+              hashScrollIntoView: false,
+            })
           }
         >
           Previous children
         </Button>
         <Button
           variant="outline"
-          disabled={!data.hasNext}
+          disabled={isFetching || !data?.hasNext}
           onClick={() =>
-            navigate({ search: (prev) => ({ ...prev, page: filters.page + 1 }), hash: "children" })
+            navigate({
+              search: (prev) => ({ ...prev, page: filters.page + 1 }),
+              resetScroll: false,
+              hashScrollIntoView: false,
+            })
           }
         >
           Next children

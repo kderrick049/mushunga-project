@@ -18,3 +18,5 @@
 - [x] Import the confirmed child list and consented photos without Wix dependencies.
 - [x] Add the public child directory and private child management.
 - [x] Verify child filters, privacy, publishing rules and mobile display.
+- [x] Stabilize scrolling and child-filter transitions.
+- [x] Make sponsorship navigation open all children seeking sponsors and verify all four on phone and desktop.

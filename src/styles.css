@@ -139,7 +139,7 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scroll-padding-top: 6rem;
   }
 
@@ -225,7 +225,9 @@
     text-decoration-line: underline;
     text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
     text-underline-offset: 0.4rem;
-    transition: gap 180ms ease, text-decoration-color 180ms ease;
+    transition:
+      gap 180ms ease,
+      text-decoration-color 180ms ease;
   }
 
   .text-link:hover {

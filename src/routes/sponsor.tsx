@@ -1,13 +1,13 @@
 import { z } from "zod";
 import { childrenQuery } from "@/lib/children-query";
-import { normalizeChildFilters } from "@/lib/children-schema";
+import { publicChildFilters } from "@/lib/children-schema";
 import { ChildDirectory } from "@/components/child-directory";
 import { ContentError, ContentNotFound } from "@/components/route-feedback";
 import sponsorPhoto from "@/assets/photos/sponsor-children-1600x760.jpg.asset.json";
 import { GiftAidNote } from "@/components/gift-aid-note";
 import { SponsorshipEnquiry } from "@/components/sponsorship-enquiry";
 import { SiteText, ManagedImage } from "@/components/site-content";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Mail } from "lucide-react";
 
 import { InnerPageShell, PageIntro } from "@/components/inner-page-shell";
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/sponsor")({
     status: z.string().optional(),
     gender: z.string().optional(),
   }),
-  loaderDeps: ({ search }) => normalizeChildFilters(search.page, search.status, search.gender),
+  loaderDeps: ({ search }) => publicChildFilters(search.page, search.status, search.gender),
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(childrenQuery(deps)),
   errorComponent: ContentError,
   notFoundComponent: ContentNotFound,
@@ -50,6 +50,23 @@ function SponsorPage() {
         title="Change a child’s tomorrow, today."
         text="Every child deserves love, education, and the chance to dream. Your steady monthly support helps make that possible."
       />
+      <div className="site-container flex flex-wrap justify-center gap-3 pb-6">
+        <Button asChild size="lg" className="rounded-full">
+          <Link
+            to="/sponsor"
+            search={{ status: "seeking", gender: "all", page: 1 }}
+            hash="children"
+          >
+            Meet children seeking sponsors
+          </Link>
+        </Button>
+        <Button asChild size="lg" variant="outline" className="rounded-full">
+          <Link to="/sponsor" search={{ status: "all", gender: "all", page: 1 }} hash="children">
+            Browse all children
+          </Link>
+        </Button>
+      </div>
+      <ChildDirectory />
       <section className="site-container max-w-4xl pb-14 text-center sm:pb-20">
         <p className="mx-auto max-w-3xl font-display text-2xl leading-snug text-primary sm:text-3xl">
           Sponsorship at Mushunga is a direct link. 100% of your monthly gift provides tuition,
@@ -72,12 +89,6 @@ function SponsorPage() {
           ))}
         </div>
       </section>
-      <div className="site-container pb-6 text-center">
-        <a href="#children" className="text-link text-primary">
-          Meet the children ↓
-        </a>
-      </div>
-      <ChildDirectory />
       <div className="site-container image-frame aspect-[16/8] rounded-2xl">
         <ManagedImage
           src={hero}

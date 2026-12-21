@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { childSchema, normalizeChildFilters } from "@/lib/children-schema";
+import { childSchema, normalizeChildFilters, publicChildFilters } from "@/lib/children-schema";
 const child = {
   reference: "007",
   first_name: "Ritah",
@@ -10,6 +10,10 @@ const child = {
   published: true,
 };
 describe("Child sponsorship rules", () => {
+  it("shows seeking children of both genders on the default sponsorship page", () => {
+    expect(publicChildFilters()).toEqual({ page: 1, status: "seeking", gender: "all" });
+    expect(publicChildFilters(1, "all", "all")).toEqual({ page: 1, status: "all", gender: "all" });
+  });
   it("accepts only the confirmed sponsorship statuses", () => {
     expect(childSchema.safeParse(child).success).toBe(true);
     expect(childSchema.safeParse({ ...child, status: "sponsored" }).success).toBe(true);

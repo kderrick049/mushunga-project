@@ -40,3 +40,7 @@ export function normalizeChildFilters(
 }
 export const childStatusLabel = (status: string) =>
   status === "seeking" ? "Seeking Sponsor" : "Sponsored";
+
+export function publicChildFilters(page?: number, status?: string, gender?: string): ChildFilters {
+  return normalizeChildFilters(page, status ?? "seeking", gender);
+}

@@ -60,6 +60,9 @@ export function InnerPageShell({ children }: { children: ReactNode }) {
               <Link
                 key={item.to}
                 to={item.to}
+                {...(item.to === "/sponsor"
+                  ? { search: { status: "seeking", gender: "all", page: 1 }, hash: "children" }
+                  : {})}
                 className="text-[0.78rem] font-bold text-foreground/80 transition-colors hover:text-clay"
               >
                 {item.label}
@@ -100,6 +103,9 @@ export function InnerPageShell({ children }: { children: ReactNode }) {
                 <Link
                   key={item.to}
                   to={item.to}
+                  {...(item.to === "/sponsor"
+                    ? { search: { status: "seeking", gender: "all", page: 1 }, hash: "children" }
+                    : {})}
                   onClick={() => setOpen(false)}
                   className="border-b border-border/70 py-4 font-display text-xl"
                 >

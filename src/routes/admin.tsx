@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { ChildManagement } from "@/components/child-management";
+import { AccessGate, AccessRequests } from "@/components/access-request";
 import { DesignEditor, PagesEditor } from "@/components/design-management";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -37,7 +38,7 @@ function AdminPage() {
   const queries = useQueryClient();
   const navigate = useNavigate();
   const [tab, setTab] = useState<
-    "News" | "Projects" | "Children" | "Pages" | "Website text" | "Photos" | "Design" | "Enquiries"
+    "News" | "Projects" | "Children" | "Pages" | "Website text" | "Photos" | "Design" | "Enquiries" | "Access"
   >("News");
   const [filter, setFilter] = useState("");
   const [article, setArticle] = useState<ArticleInput | null>(null);
@@ -124,14 +125,7 @@ function AdminPage() {
           Loading management…
         </p>
       ) : data.error ? (
-        <div className="site-container max-w-xl py-20">
-          <h2 className="font-display text-4xl text-primary">Administrator approval needed</h2>
-          <p className="my-5 text-muted-foreground">
-            Your account is signed in, but management access could not be verified. Ask the project
-            owner to approve your account, or retry if you already have access.
-          </p>
-          <Button onClick={() => data.refetch()}>Retry access check</Button>
-        </div>
+        <AccessGate userId={session.user.id} onApproved={() => data.refetch()} />
       ) : (
         data.data && (
           <main className="site-container py-8 sm:py-12">
@@ -165,6 +159,7 @@ function AdminPage() {
                   "Photos",
                   "Design",
                   "Enquiries",
+                  "Access",
                 ] as const
               ).map((t) => (
                 <Button
@@ -194,6 +189,7 @@ function AdminPage() {
             )}
             <section className="rounded-2xl border border-border bg-background p-5 sm:p-8">
               <h2 className="mb-6 font-display text-3xl text-primary">{tab}</h2>
+              {tab === "Access" && session.user && <AccessRequests userId={session.user.id} />}
               {tab === "Children" && session.user && <ChildManagement userId={session.user.id} />}
               {tab === "Pages" && (
                 <PagesEditor layouts={data.data.settings.layouts} onSaved={refresh} />

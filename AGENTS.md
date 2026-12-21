@@ -37,6 +37,9 @@ use the editor.
 - Keep auth events in TeamSession and clear protected query caches before signing out to prevent private data from surviving account changes.
 - Enquiries persist before owner notifications; email failures never discard saved messages.
 
+## Administrator approval
+- Access requests live in admin_access_requests and are handled by src/lib/access.functions.ts; the requester can never read the stored code hash, so request rows are written with the privileged client only after the caller is verified.
+
 ## Site facts and old links
 - Charity details, prices, the donation link and motto live in src/lib/site-info.ts; pages import them so a board change is made once.
 - src/routes/$.tsx sends unmatched paths through src/lib/old-links.ts with 301 redirects; add old-site addresses there, never as separate route files.

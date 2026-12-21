@@ -41,7 +41,7 @@ function AuthPage() {
         });
         if (error) throw error;
         setMessage(
-          "Check your email to confirm your account. Creating an account does not grant administrator access.",
+          "Check your email to confirm your account. After you sign in, you can ask the admin manager to approve your access.",
         );
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });

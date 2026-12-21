@@ -24,3 +24,4 @@
 - [x] Make the remaining fixed page wording editable and verify the editors and public pages on desktop and phone.
 - [x] Require admin manager approval (6-digit code, or approval in the Access section) before an account can open Website Management.
 - [ ] Deliver approval codes to support@mushungaproject.org itself — waits on an email sending domain being set up; until then they go to the project owner's Lovable sign-in email.
+- [x] Let administrators change wording and photos directly on the public pages.

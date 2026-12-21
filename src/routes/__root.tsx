@@ -3,6 +3,7 @@ import { DEFAULT_THEME, fontsHref, themeCss } from "@/lib/site-design";
 import { useWebsite } from "@/components/site-content";
 import { SiteFooter } from "@/components/site-footer";
 import { TeamSession } from "@/components/team-session";
+import { SiteEdit } from "@/components/site-edit";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -150,8 +151,10 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <TeamSession>
         <SiteTheme />
-        <Outlet />
-        <SiteFooter />
+        <SiteEdit>
+          <Outlet />
+          <SiteFooter />
+        </SiteEdit>
       </TeamSession>
     </QueryClientProvider>
   );

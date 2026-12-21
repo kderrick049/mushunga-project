@@ -262,7 +262,9 @@ function HomePage() {
                       </p>
                       <h1 className="display-heading mt-6 max-w-3xl text-[clamp(3.6rem,8.7vw,7.25rem)] text-primary">
                         <SiteText original="Every child deserves to " />
-                        <span className="italic text-clay">thrive.</span>
+                        <span className="italic text-clay">
+                          <SiteText original="thrive." />
+                        </span>
                       </h1>
                       <p className="mt-7 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
                         <SiteText original="Together, we surround children with education, nourishing meals, healthcare, and the steady love they need to build a brighter future." />

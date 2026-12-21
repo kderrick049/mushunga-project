@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import type { ComponentProps, KeyboardEvent, MouseEvent } from "react";
 import { websiteQuery } from "@/lib/cms-query";
-import { EDITABLE_CLASS, useSiteEdit } from "@/components/site-edit";
+import { EDITABLE_CLASS, EDITABLE_PHOTO_CLASS, useSiteEdit } from "@/components/site-edit";
 export function useWebsite() {
   return useSuspenseQuery(websiteQuery()).data;
 }
@@ -53,7 +53,7 @@ export function ManagedImage({ src, className, ...props }: ComponentProps<"img">
       role="button"
       tabIndex={0}
       aria-label={`Change photo: ${props.alt ?? ""}`}
-      className={`${className ?? ""} ${EDITABLE_CLASS}`}
+      className={`${className ?? ""} ${EDITABLE_PHOTO_CLASS}`}
       {...editHandlers(() => edit.open({ key: row.key, kind: "image", value: url }))}
     />
   );

@@ -23,8 +23,12 @@ const EditContext = createContext<{ editing: boolean; open: (target: Target) => 
 });
 export const useSiteEdit = () => useContext(EditContext);
 /** Outline shown around words and photos an administrator can change in place. */
+// Words take their own colour so the outline shows on every background; photos are outlined
+// inside their edge because many sit in frames that clip anything outside.
 export const EDITABLE_CLASS =
-  "cursor-pointer rounded-xs outline-2 outline-dashed outline-offset-2 outline-clay";
+  "cursor-pointer rounded-xs outline-2 outline-dashed outline-offset-2 outline-current";
+export const EDITABLE_PHOTO_CLASS =
+  "cursor-pointer outline-4 outline-dashed -outline-offset-8 outline-accent";
 const PRIVATE_PAGES = ["/admin", "/auth", "/reset-password"];
 
 /** Lets approved administrators change wording and photos directly on the public pages. */

@@ -57,3 +57,13 @@ describe("Website management rules", () => {
     ).toBe(true);
   });
 });
+
+import { slugFromTitle } from "@/components/admin-editors";
+import { articleSchema as storySchema } from "@/lib/cms-schema";
+describe("Adding news from the News page", () => {
+  it("builds a valid story address from the title", () => {
+    const slug = slugFromTitle("  December Update: School’s 5th Year! ");
+    expect(slug).toBe("december-update-school-s-5th-year");
+    expect(storySchema.shape.slug.safeParse(slug).success).toBe(true);
+  });
+});

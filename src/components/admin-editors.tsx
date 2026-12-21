@@ -69,6 +69,14 @@ export function PhotoField({
     </div>
   );
 }
+export const slugFromTitle = (title: string) =>
+  title
+    .normalize("NFKD")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 100)
+    .replace(/-+$/, "");
 export function ArticleEditor({
   initial,
   onSave,
@@ -95,7 +103,12 @@ export function ArticleEditor({
         <Input
           required
           value={article.title}
-          onChange={(e) => patch({ title: e.target.value })}
+          onChange={(e) => {
+            // A new story's address follows its title until the address is typed by hand.
+            const title = e.target.value;
+            const follows = !article.id && article.slug === slugFromTitle(article.title);
+            patch(follows ? { title, slug: slugFromTitle(title) } : { title });
+          }}
           className="mt-2"
         />
       </label>

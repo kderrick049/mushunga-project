@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { InnerPageShell, PageIntro } from "@/components/inner-page-shell";
 import { SiteText, useWebsite } from "@/components/site-content";
+import { NewsAdd } from "@/components/news-add";
 import { createPageHead } from "@/lib/page-head";
 export const Route = createFileRoute("/news/")({
   head: () =>
@@ -30,6 +31,7 @@ function NewsPage() {
           ),
           stories: (
             <>
+              <NewsAdd />
               <section className="site-container grid gap-10 pb-24 md:grid-cols-3 md:gap-7">
                 {news.map((article) => (
                   <article key={article.id} className="group">

@@ -17,8 +17,13 @@ import {
 } from "@/components/ui/dialog";
 
 type Target = { key: string; kind: "text" | "image"; value: string };
-const EditContext = createContext<{ editing: boolean; open: (target: Target) => void }>({
+const EditContext = createContext<{
+  editing: boolean;
+  admin: boolean;
+  open: (target: Target) => void;
+}>({
   editing: false,
+  admin: false,
   open: () => {},
 });
 export const useSiteEdit = () => useContext(EditContext);
@@ -43,12 +48,12 @@ export function SiteEdit({ children }: { children: ReactNode }) {
     retry: false,
     staleTime: 60_000,
   });
-  const allowed =
-    Boolean(session.user) && status.data?.state === "admin" && !PRIVATE_PAGES.includes(path);
+  const admin = Boolean(session.user) && status.data?.state === "admin";
+  const allowed = admin && !PRIVATE_PAGES.includes(path);
   const [wanted, setWanted] = useState(false);
   const [target, setTarget] = useState<Target | null>(null);
   const editing = allowed && wanted;
-  const value = useMemo(() => ({ editing, open: setTarget }), [editing]);
+  const value = useMemo(() => ({ editing, admin, open: setTarget }), [editing, admin]);
   return (
     <EditContext.Provider value={value}>
       {children}

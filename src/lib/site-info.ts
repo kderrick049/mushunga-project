@@ -17,4 +17,4 @@ export const SPONSORSHIP_PRICES = [
 export const GIFT_AID_NOTE =
   "Add Gift Aid when you give and your donation is worth 25% more at no extra cost to you.";
 // How long sponsorship enquiries are kept, as stated in the privacy notice.
-export const ENQUIRY_RETENTION = "24 months";
+export const ENQUIRY_RETENTION = "12 months";
